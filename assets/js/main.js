@@ -88,6 +88,11 @@ document.querySelectorAll('#skillFilters .filter').forEach(b=>b.setAttribute('ar
    });
   });
  });
+ // stagger reveal inside grids + compact header on scroll
+ document.querySelectorAll('.skills-grid,.project-grid,.timeline,.training-grid,.profile-journey-grid,.fact-grid').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,8))));
+ const headerEl=document.querySelector('.header');
+ const onScrollHeader=()=>headerEl.classList.toggle('scrolled',scrollY>24);
+ addEventListener('scroll',onScrollHeader,{passive:true});onScrollHeader();
  const progress=document.getElementById('progress'),topBtn=document.getElementById('topBtn');
  function scrollUpdate(){
   const max=document.documentElement.scrollHeight-innerHeight;

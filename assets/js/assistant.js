@@ -13,8 +13,7 @@
 
  let history=[],busy=false;
  const MAX_HISTORY_MESSAGES=100;
- const MAX_REQUEST_CHARS=18000;
- const REQUEST_TIMEOUT_MS=45000;
+  const REQUEST_TIMEOUT_MS=45000;
  const isAr=()=>document.documentElement.lang!=='en';
  const tr=(ar,en)=>isAr()?ar:en;
  const open=()=>{panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()};
@@ -130,15 +129,6 @@
   return null;
  }
 
- function buildRequestMessage(question){
-  const ar=isAr();
-  const languageRule=ar
-   ?'أجب بالعربية الواضحة وبأسلوب طبيعي يفهم اللهجة الفلسطينية. اختصر غالباً في 2-5 جمل. افهم الأخطاء الإملائية والصياغات العامية. استخرج المعلومات المتعلقة ببلال من قاعدة بيانات الملف المرتبطة بالخادم (Worker) فقط، ولا تستخدم معلومات ملف شخصي مخزنة أو إجابات جاهزة محلياً في واجهة الموقع. استخدم سياق المحادثة فقط لفهم الإشارات والضمائر والأسئلة السابقة. لا تخترع. إذا لم تجد معلومة موثقة قل ذلك بوضوح وأضف [[NEED_BILAL]] مرة واحدة. لا تضف العلامة عند مشكلة اتصال.'
-   :'Answer in clear, natural English, usually 2–5 sentences. Understand informal wording and typos. Retrieve profile facts only from the profile database connected to the server Worker; do not use locally hardcoded profile facts or canned profile answers in the page. Use conversation history only to resolve references. Never guess. If the verified fact is unavailable, say so and append [[NEED_BILAL]] once. Do not use it for connection errors.';
-  const prior=history.slice(0,-1).slice(-12).map(t=>(t.role==='user'?(ar?'الزائر: ':'Visitor: '):(ar?'المساعد: ':'Assistant: '))+String(t.content||'')).join('\n');
-  const conversation=prior?(ar?'سياق المحادثة السابقة:\n':'Previous conversation context:\n')+prior+'\n':'';
-  return [languageRule,conversation,(ar?'السؤال الحالي: ':'Current question: ')+question].join('\n').slice(0,MAX_REQUEST_CHARS);
- }
  async function ask(question){
   if(!question||busy)return;
   busy=true;send.disabled=true;send.setAttribute('aria-busy','true');
@@ -149,10 +139,10 @@
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT_MS);
   try{
-   const message=buildRequestMessage(question);
+   const prior=history.slice(0,-1).slice(-12).map(t=>({role:t.role,content:String(t.content||'').slice(0,1500)}));
    const res=await fetch(ENDPOINT,{
     method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-    body:JSON.stringify({message,language:isAr()?'ar':'en',response_language:isAr()?'ar':'en'})
+    body:JSON.stringify({message:question.slice(0,2000),history:prior,language:isAr()?'ar':'en'})
    });
    let data={};try{data=await res.json()}catch(_){throw new Error(tr('وصل رد غير مفهوم من الخادم.','The server returned an unreadable response.'))}
    if(!res.ok)throw new Error(data.error||data.message||tr('تعذر الاتصال بالمساعد. حاول مرة أخرى.','Could not reach the assistant. Please try again.'));

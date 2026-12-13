@@ -20,12 +20,14 @@ A bilingual (Arabic / English) personal portfolio built with plain HTML, CSS and
 ├── assets/
 │   ├── css/
 │   │   ├── main.css          # التصميم العام · site styles
+│   │   ├── enhance.css       # التحسينات البصرية · visual enhancements
 │   │   └── assistant.css     # المساعد الذكي · AI assistant styles
 │   ├── js/
 │   │   ├── main.js           # اللغة، المظهر، الفلاتر، السيرة · language, theme, filters, CV
 │   │   └── assistant.js      # المساعد الذكي · AI assistant
 │   ├── images/               # صور WebP محسّنة · optimised WebP images
 │   └── favicon.svg
+├── worker/                   # Cloudflare Worker للمساعد الذكي · AI assistant Worker
 ├── .github/workflows/pages.yml   # نشر تلقائي على GitHub Pages
 ├── robots.txt
 └── README.md
@@ -48,7 +50,7 @@ python3 -m http.server 8000
 
 ## ملاحظات · Notes
 
-- عنوان المساعد الذكي معرَّف في أعلى `assets/js/assistant.js` (`ENDPOINT`).
+- عنوان المساعد الذكي معرَّف في أعلى `assets/js/assistant.js` (`ENDPOINT`)، وكوده ومعلوماته في مجلد `worker/` (انظر `worker/README.md`).
 - لتعديل المحتوى النصي غيّر الخاصيتين `data-ar` و`data-en` معاً في `index.html`.
 
 © Bilal Ayman Hijazi. جميع الحقوق محفوظة · All rights reserved.
