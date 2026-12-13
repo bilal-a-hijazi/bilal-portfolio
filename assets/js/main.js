@@ -1,0 +1,107 @@
+(()=>{
+ const root=document.documentElement,themeBtn=document.getElementById('themeBtn'),langBtn=document.getElementById('langBtn');
+ const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks'),toast=document.getElementById('toast');
+ let lang='ar',toastTimer;
+ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+ const savedTheme=(()=>{try{return localStorage.getItem('bilal-portfolio-theme')}catch(e){return null}})();
+ function setTheme(theme){
+  root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☼':'☾';
+  themeBtn.title=theme==='dark'?'Switch to light mode':'Switch to dark mode';
+  document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0b0915':'#f5f3fb';
+  try{localStorage.setItem('bilal-portfolio-theme',theme)}catch(e){}
+ }
+ setTheme(savedTheme==='light'?'light':'dark');
+ themeBtn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+ function setLanguage(next){
+  lang=next;root.lang=next;root.dir=next==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[next]});
+  const websitePreview=document.getElementById('personalWebsitePreview');
+  if(websitePreview){websitePreview.src=websitePreview.dataset[next+'Src'];websitePreview.alt=next==='ar'?'معاينة النسخة العربية من الموقع الشخصي':'Preview of the English version of the personal website';}
+  const kingdomPreview=document.getElementById('kingdomProjectImage');
+  if(kingdomPreview){
+   kingdomPreview.src=kingdomPreview.dataset[next+'Src'];
+   kingdomPreview.alt=next==='ar'?'صورة مشروع مملكة الحكايات باللغة العربية':'Kingdom of Stories project image in English';
+  }
+  const overallGrade=document.getElementById('cv-overall-grade'),itGrade=document.getElementById('cv-it-grade');
+  if(overallGrade)overallGrade.textContent=next==='ar'?'المعدل العام: 85.1%' : '85.1% Overall Average';
+  if(itGrade)itGrade.textContent=next==='ar'?'تكنولوجيا المعلومات: 93/100' : '93/100 Information Technology';
+  const assistantInput=document.getElementById('bilal-ai-input');
+  if(assistantInput){assistantInput.placeholder=next==='ar'?'اكتب سؤالك هنا...' : 'Type your question here...';assistantInput.setAttribute('aria-label',next==='ar'?'اكتب سؤالك':'Type your question');}
+  const assistantClose=document.getElementById('bilal-ai-close');if(assistantClose)assistantClose.setAttribute('aria-label',next==='ar'?'إغلاق':'Close');
+  const assistantPanel=document.getElementById('bilal-ai-panel');if(assistantPanel)assistantPanel.setAttribute('aria-label',next==='ar'?'المساعد الذكي لبلال':'Bilal’s AI Assistant');
+  langBtn.textContent=next==='ar'?'EN':'عربي';
+  store.set('bilal-portfolio-lang',next);
+  document.querySelector('meta[name="description"]').content=next==='ar'?'بلال أيمن حجازي — ملف أعمال شخصي، مهتم بهندسة البرمجيات والذكاء الاصطناعي والتجارب الرقمية.':"Bilal Ayman Hijazi — personal portfolio, interested in Software Engineering and Artificial Intelligence.";
+  document.title=next==='ar'?'بلال أيمن حجازي | الملف الشخصي':'Bilal Ayman Hijazi | Personal Portfolio';
+ }
+ langBtn.addEventListener('click',()=>setLanguage(lang==='ar'?'en':'ar'));
+ {const q=new URLSearchParams(location.search).get('lang'),saved=store.get('bilal-portfolio-lang'),start=q||saved;if(start==='en')setLanguage('en')}
+
+ const quickCard=document.getElementById('quickCard');
+ let lastFocus=null;
+ const closeQuickCard=()=>{quickCard.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
+ document.getElementById('quickCardBtn').addEventListener('click',e=>{lastFocus=e.currentTarget;quickCard.classList.add('open');document.body.style.overflow='hidden';document.getElementById('quickCardClose').focus()});
+ document.getElementById('quickCardClose').addEventListener('click',closeQuickCard);
+ document.getElementById('quickCardDone').addEventListener('click',closeQuickCard);
+ document.getElementById('quickCardCv').addEventListener('click',closeQuickCard);
+ quickCard.addEventListener('click',e=>{if(e.target===quickCard)closeQuickCard()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(quickCard.classList.contains('open'))closeQuickCard();closeMenu()}});
+
+ function closeMenu(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}
+ menuBtn.addEventListener('click',()=>{let open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰'});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menuBtn.contains(e.target))closeMenu()});
+ document.getElementById('year').textContent=new Date().getFullYear();
+ const printCv=document.getElementById('printCv');
+  if(printCv){
+  const done=()=>document.body.classList.remove('print-cv');
+  window.addEventListener('afterprint',done);
+  printCv.addEventListener('click',()=>{
+   document.body.classList.add('print-cv');
+   showToast(lang==='en'?'In the print dialog, choose “Save as PDF”.':'من نافذة الطباعة اختر «حفظ بصيغة PDF».');
+   setTimeout(()=>window.print(),350);
+  });
+ }
+
+ function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
+ document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(btn.dataset.copy);showToast(lang==='ar'?'تم نسخ البريد الإلكتروني':'Email copied')}
+  catch(e){showToast(btn.dataset.copy)}
+ }));
+document.querySelectorAll('#skillFilters .filter').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('active')?'true':'false'));
+ document.querySelectorAll('#skillFilters .filter').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('#skillFilters .filter').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});btn.classList.add('active');btn.setAttribute('aria-pressed','true');
+  document.querySelectorAll('.skill').forEach(card=>card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter);
+ }));
+ document.querySelectorAll('.project-filter').forEach(btn=>{
+  btn.type='button';
+  btn.setAttribute('aria-pressed',btn.classList.contains('active')?'true':'false');
+  btn.addEventListener('click',event=>{
+   event.preventDefault();event.stopPropagation();
+   const selected=btn.dataset.filter||'all';
+   document.querySelectorAll('.project-filter').forEach(b=>{
+    const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');
+   });
+   document.querySelectorAll('#projectGrid .project').forEach(card=>{
+    const visible=selected==='all'||card.dataset.category===selected;
+    card.hidden=!visible;
+   });
+  });
+ });
+ const progress=document.getElementById('progress'),topBtn=document.getElementById('topBtn');
+ function scrollUpdate(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?scrollY/max*100:0)+'%';topBtn.classList.toggle('show',scrollY>420);
+ }
+ addEventListener('scroll',scrollUpdate,{passive:true});scrollUpdate();
+ topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+ }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+ const sectionObserver=('IntersectionObserver' in window)?new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}
+ }),{rootMargin:'-35% 0px -55% 0px'}):null;
+ if(sectionObserver)document.querySelectorAll('main section[id]').forEach(s=>sectionObserver.observe(s));
+ window.Portfolio={showToast};
+})();

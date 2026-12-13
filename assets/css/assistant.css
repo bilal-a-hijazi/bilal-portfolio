@@ -1,0 +1,39 @@
+#bilal-ai-launcher{position:fixed;z-index:9998;inset-inline-end:24px;bottom:24px;width:58px;height:58px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#5b45d6);color:#fff;box-shadow:0 10px 34px rgba(91,69,214,.4);display:grid;place-items:center;cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s}
+#bilal-ai-launcher:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(91,69,214,.52)}
+#bilal-ai-launcher svg{width:27px;height:27px}
+#bilal-ai-panel{position:fixed;z-index:9999;inset-inline-end:24px;bottom:94px;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 125px));display:none;flex-direction:column;overflow:hidden;padding:0!important;margin:0;border:1px solid rgba(180,155,255,.25);border-radius:20px;background:var(--surface,#171229);color:var(--text,#f8f5ff);box-shadow:0 22px 70px rgba(0,0,0,.38);font-family:inherit;direction:inherit}
+#bilal-ai-panel.open{display:flex;animation:bilalAiIn .18s ease-out}
+@keyframes bilalAiIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}
+#bilal-ai-head{display:flex;align-items:center;gap:11px;padding:15px 16px;background:linear-gradient(120deg,rgba(139,92,246,.18),rgba(91,69,214,.08));border-bottom:1px solid var(--line,rgba(226,214,255,.13))}
+#bilal-ai-avatar{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#5b45d6);display:grid;place-items:center;color:white;flex:none}
+#bilal-ai-headcopy{flex:1;min-width:0}#bilal-ai-headcopy strong{display:block;font-size:14px}#bilal-ai-headcopy small{display:block;color:var(--muted,#aaa1bd);font-size:11px;margin-top:3px}
+#bilal-ai-new{border:1px solid rgba(155,125,245,.35);background:transparent;color:var(--text,#f8f5ff);border-radius:9px;padding:6px 8px;font:inherit;font-size:10px;cursor:pointer;white-space:nowrap}#bilal-ai-new:hover{background:rgba(139,92,246,.12)}#bilal-ai-close{border:0;background:transparent;color:var(--muted,#aaa1bd);font-size:23px;cursor:pointer;padding:2px 6px}
+#bilal-ai-messages{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+.bilal-ai-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.bilal-ai-msg.bot{align-self:flex-start;background:var(--surface-2,#211936);border:1px solid var(--line,rgba(226,214,255,.13));border-start-start-radius:5px}
+.bilal-ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#7053d8,#5841b9);color:#fff;border-start-end-radius:5px}
+.bilal-ai-msg.bot{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:100%;max-width:94%;padding:11px 13px}
+.bilal-ai-msg-header{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding-bottom:7px;border-bottom:1px solid var(--line,rgba(226,214,255,.13))}
+.bilal-ai-msg-label{font-size:10px;font-weight:600;color:var(--muted,#aaa1bd)}
+.bilal-ai-msg-text{white-space:pre-wrap;overflow-wrap:anywhere;width:100%}
+.bilal-ai-copy{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,rgba(226,214,255,.2));background:var(--bg-soft,rgba(255,255,255,.035));color:var(--text,#f8f5ff);border-radius:8px;padding:5px 10px;font:inherit;font-size:11px;cursor:pointer;transition:background .2s,border-color .2s}
+.bilal-ai-copy:hover{background:rgba(139,92,246,.16);border-color:rgba(139,92,246,.45)}
+.bilal-ai-copy:active{transform:scale(.98)}
+.project-filter{touch-action:manipulation}
+
+#bilal-ai-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 11px}
+.bilal-ai-suggestion{border:1px solid rgba(155,125,245,.35);background:transparent;color:var(--text,#f8f5ff);border-radius:99px;padding:7px 10px;font:inherit;font-size:11px;cursor:pointer}
+#bilal-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line,rgba(226,214,255,.13));background:var(--bg-soft,#110d20)}
+#bilal-ai-input{flex:1;min-width:0;resize:none;max-height:90px;border:1px solid var(--line,rgba(226,214,255,.18));border-radius:13px;background:var(--surface,#171229);color:var(--text,#f8f5ff);padding:10px 12px;font:inherit;font-size:13px;outline:none}
+#bilal-ai-input:focus{border-color:#9677ed}#bilal-ai-send{width:42px;min-width:42px;border:0;border-radius:13px;background:#7657dc;color:white;font-size:18px;cursor:pointer}#bilal-ai-send:disabled{opacity:.5;cursor:wait}
+#bilal-ai-contact{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:7px 10px;border:1px solid rgba(155,125,245,.38);border-radius:9px;background:rgba(139,92,246,.09);color:var(--text,#f8f5ff);font:inherit;font-size:11px;text-decoration:none;width:max-content;max-width:100%}#bilal-ai-contact:hover{background:rgba(139,92,246,.18)}
+#bilal-ai-note{padding:0 13px 9px;color:var(--subtle,#817791);font-size:10px;text-align:center;background:var(--bg-soft,#110d20)}
+@media(max-width:520px){
+ #bilal-ai-launcher{inset-inline-end:16px;bottom:16px}
+ /* Near-fullscreen assistant on phones, with a small safe margin. */
+ #bilal-ai-panel{inset:7px;width:auto;height:auto;max-height:none;min-height:0;border-radius:19px;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom)}
+ #bilal-ai-head{padding:13px 12px;gap:8px}
+ #bilal-ai-messages{padding:13px;min-height:0;flex:1 1 auto;overscroll-behavior:contain}
+ #bilal-ai-form{padding:10px;flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){#bilal-ai-panel.open{animation:none}#bilal-ai-launcher{transition:none}}
