@@ -1,60 +1,85 @@
-# بلال أيمن حجازي — الملف الشخصي · Bilal Ayman Hijazi — Portfolio
+<div align="center">
 
-موقع ملف أعمال شخصي ثنائي اللغة (العربية / English) مبني بـ HTML وCSS وJavaScript صرف، بدون أي أدوات بناء.
-A bilingual (Arabic / English) personal portfolio built with plain HTML, CSS and JavaScript — no build step.
+<img src="assets/images/og-card.jpg" alt="Bilal Ayman Hijazi — Personal Portfolio" width="100%"/>
 
-**الموقع المباشر · Live site:** https://bilal-a-hijazi.github.io/bilal-portfolio/
+# بلال أيمن حجازي · Bilal Ayman Hijazi
+
+**ملف أعمال شخصي ثنائي اللغة — طالب طموح في هندسة البرمجيات والذكاء الاصطناعي**
+**A bilingual personal portfolio — aspiring Software Engineer and AI enthusiast**
+
+[![Live site](https://img.shields.io/badge/Live%20site-open-8b5cf6?style=for-the-badge)](https://bilal-a-hijazi.github.io/bilal-portfolio/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-connect-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bilal-a-hijazi)
+![Deploy](https://img.shields.io/github/actions/workflow/status/bilal-a-hijazi/bilal-portfolio/pages.yml?style=for-the-badge&label=deploy)
+
+### 🌐 [bilal-a-hijazi.github.io/bilal-portfolio](https://bilal-a-hijazi.github.io/bilal-portfolio/)
+
+</div>
+
+---
+
+## نظرة سريعة · Preview
+
+<table>
+  <tr>
+    <td width="68%"><img src="docs/screenshots/hero-desktop.jpg" alt="Hero section"/></td>
+    <td width="32%"><img src="docs/screenshots/hero-mobile.jpg" alt="Mobile view"/></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/projects.jpg" alt="Projects"/></td>
+    <td><img src="docs/screenshots/skills.jpg" alt="Skills"/></td>
+  </tr>
+</table>
 
 ## المزايا · Features
 
-- واجهة عربية RTL مع تبديل فوري للإنجليزية (يُحفظ اختيار اللغة والمظهر) · RTL Arabic UI with instant English switch (language and theme are remembered)
+- واجهة عربية RTL مع تبديل فوري للإنجليزية، ويُحفظ اختيار اللغة والمظهر · Arabic RTL UI with an instant English switch; language and theme are remembered
 - مظهر داكن وفاتح · Dark and light themes
 - سيرة ذاتية قابلة للحفظ بصيغة PDF عبر الطباعة · CV that saves to PDF through the print dialog
 - تصفية المهارات والمشاريع · Skill and project filters
-- مساعد ذكي يجيب عن أسئلة الزوار (يتصل بـ Cloudflare Worker) · AI assistant for visitor questions (talks to a Cloudflare Worker)
-- متجاوب مع الجوال، ويحترم إعداد «تقليل الحركة» · Responsive and respects reduced-motion
+- مساعد ذكي يجيب عن أسئلة الزوار (Cloudflare Workers + Gemini) · AI assistant for visitor questions (Cloudflare Workers + Gemini)
+- متجاوب مع الجوال ويحترم «تقليل الحركة» · Responsive and respects reduced-motion
+- معاينة مشاركة احترافية على LinkedIn وواتساب · Rich link previews for LinkedIn and messaging apps
+
+## التقنيات · Tech
+
+HTML · CSS · JavaScript (no framework, no build step) · Cloudflare Workers · Gemini API · GitHub Pages
 
 ## هيكل المشروع · Structure
 
 ```
 .
 ├── index.html
+├── 404.html
 ├── assets/
-│   ├── css/
-│   │   ├── main.css          # التصميم العام · site styles
-│   │   ├── enhance.css       # التحسينات البصرية · visual enhancements
-│   │   └── assistant.css     # المساعد الذكي · AI assistant styles
-│   ├── js/
-│   │   ├── main.js           # اللغة، المظهر، الفلاتر، السيرة · language, theme, filters, CV
-│   │   └── assistant.js      # المساعد الذكي · AI assistant
-│   ├── images/               # صور WebP محسّنة · optimised WebP images
+│   ├── css/        main.css · enhance.css · assistant.css
+│   ├── js/         main.js · assistant.js
+│   ├── images/     صور WebP محسّنة + بطاقة المشاركة · optimised WebP + share card
 │   └── favicon.svg
-├── worker/                   # Cloudflare Worker للمساعد الذكي · AI assistant Worker
-├── .github/workflows/pages.yml   # نشر تلقائي على GitHub Pages
-├── robots.txt
+├── worker/         Cloudflare Worker للمساعد الذكي · AI assistant Worker
+├── docs/screenshots/
+├── .github/workflows/pages.yml   # نشر تلقائي · automatic deploy
+├── robots.txt · sitemap.xml
 └── README.md
 ```
 
 ## التشغيل محلياً · Run locally
 
-افتح `index.html` مباشرة في المتصفح، أو شغّل خادماً بسيطاً:
-
 ```bash
 python3 -m http.server 8000
-# ثم افتح http://localhost:8000
+# http://localhost:8000
 ```
 
 ## النشر · Deploy
 
-مفعّل حالياً عبر GitHub Pages. Currently deployed with GitHub Pages.
+كل دفع إلى الفرع `main` ينشر الموقع تلقائياً على GitHub Pages.
+Every push to `main` deploys the site to GitHub Pages automatically.
 
-1. ارفع المشروع إلى مستودع جديد على GitHub.
-2. من **Settings → Pages** اختر **Source: GitHub Actions**.
-3. كل دفع (push) إلى الفرع `main` ينشر الموقع تلقائياً.
+لتعديل المحتوى غيّر `data-ar` و`data-en` معاً في `index.html`. معلومات المساعد الذكي في `worker/profile.js` (انظر `worker/README.md`).
 
-## ملاحظات · Notes
+## تواصل · Contact
 
-- عنوان المساعد الذكي معرَّف في أعلى `assets/js/assistant.js` (`ENDPOINT`)، وكوده ومعلوماته في مجلد `worker/` (انظر `worker/README.md`).
-- لتعديل المحتوى النصي غيّر الخاصيتين `data-ar` و`data-en` معاً في `index.html`.
+[LinkedIn](https://www.linkedin.com/in/bilal-a-hijazi) · [الموقع · Website](https://bilal-a-hijazi.github.io/bilal-portfolio/)
 
-© Bilal Ayman Hijazi. جميع الحقوق محفوظة · All rights reserved.
+---
+
+<sub>© Bilal Ayman Hijazi. جميع الحقوق محفوظة · All rights reserved.</sub>
