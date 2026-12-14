@@ -3,6 +3,8 @@
 موقع ملف أعمال شخصي ثنائي اللغة (العربية / English) مبني بـ HTML وCSS وJavaScript صرف، بدون أي أدوات بناء.
 A bilingual (Arabic / English) personal portfolio built with plain HTML, CSS and JavaScript — no build step.
 
+**الموقع المباشر · Live site:** https://bilal-a-hijazi.github.io/bilal-portfolio/
+
 ## المزايا · Features
 
 - واجهة عربية RTL مع تبديل فوري للإنجليزية (يُحفظ اختيار اللغة والمظهر) · RTL Arabic UI with instant English switch (language and theme are remembered)
@@ -43,6 +45,8 @@ python3 -m http.server 8000
 ```
 
 ## النشر · Deploy
+
+مفعّل حالياً عبر GitHub Pages. Currently deployed with GitHub Pages.
 
 1. ارفع المشروع إلى مستودع جديد على GitHub.
 2. من **Settings → Pages** اختر **Source: GitHub Actions**.

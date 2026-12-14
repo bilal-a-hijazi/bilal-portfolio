@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://bilal-a-hijazi.github.io/bilal-portfolio/sitemap.xml
