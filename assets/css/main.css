@@ -14,7 +14,15 @@ html[data-theme="light"]{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",Inter,sans-serif;line-height:1.8;overflow-x:hidden;transition:background .3s,color .3s}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",Inter,sans-serif;line-height:1.8;overflow-x:hidden;transition:background-color .28s ease,color .28s ease}
+.surface,.card,.panel,.header,.icon-btn,.lang-btn,.menu-btn,.btn,.footer{
+ transition:background-color .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+html{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+@media(prefers-reduced-motion:reduce){
+ body,.surface,.card,.panel,.header,.icon-btn,.lang-btn,.menu-btn,.btn,.footer{transition:none!important}
+}
 body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 82% 3%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 31%),radial-gradient(ellipse at 8% 42%,color-mix(in srgb,var(--teal) 9%,transparent),transparent 27%)}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--text) 3%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 3%,transparent) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,#000,transparent 78%)}
 a{color:inherit;text-decoration:none}
