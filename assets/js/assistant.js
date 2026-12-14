@@ -32,7 +32,7 @@
    const label=document.createElement('span');label.className='bilal-ai-msg-label';
    label.textContent=isAr()?'الإجابة':'Answer';
    const copy=document.createElement('button');copy.type='button';copy.className='bilal-ai-copy';
-   copy.innerHTML='<span aria-hidden="true">▢</span> '+(isAr()?'نسخ':'Copy');
+   copy.innerHTML='<svg aria-hidden="true" class="ico"><use href="#i-copy"/></svg> '+(isAr()?'نسخ':'Copy');
    copy.setAttribute('aria-label',isAr()?'نسخ الإجابة كاملة':'Copy the full response');
    copy.addEventListener('click',async()=>{
     const value=body.textContent||'';
@@ -60,7 +60,7 @@
  function setMessageText(el,value,showContact=false){
   const body=el.querySelector('.bilal-ai-msg-text');
   if(body){
-   body.textContent=value;
+   body.textContent=value;el.classList.remove('is-waiting');
    const header=el.querySelector('.bilal-ai-msg-header');if(header)header.hidden=false;
    el.querySelector('#bilal-ai-contact')?.remove();
    if(showContact){
@@ -135,7 +135,7 @@
   addMessage(question,'user');history.push({role:'user',content:question});
   const localAnswer=getConversationAnswer(question);
   if(localAnswer){const local=addMessage('', 'bot');setMessageText(local,localAnswer);history.push({role:'assistant',content:localAnswer});busy=false;send.disabled=false;send.removeAttribute('aria-busy');messages.scrollTop=messages.scrollHeight;return;}
-  const waiting=addMessage(tr('جارٍ الحصول على الإجابة…','Getting the answer…'),'bot');
+  const waiting=addMessage(tr('جارٍ الحصول على الإجابة','Getting the answer'),'bot');waiting.classList.add('is-waiting');
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT_MS);
   try{

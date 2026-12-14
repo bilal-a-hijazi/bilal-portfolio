@@ -6,7 +6,7 @@
  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
  const savedTheme=(()=>{try{return localStorage.getItem('bilal-portfolio-theme')}catch(e){return null}})();
  function setTheme(theme){
-  root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☼':'☾';
+  root.dataset.theme=theme;themeBtn.querySelector('use').setAttribute('href',theme==='dark'?'#i-sun':'#i-moon');
   themeBtn.title=theme==='dark'?'Switch to light mode':'Switch to dark mode';
   document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0b0915':'#f5f3fb';
   try{localStorage.setItem('bilal-portfolio-theme',theme)}catch(e){}
@@ -16,6 +16,7 @@
  function setLanguage(next){
   lang=next;root.lang=next;root.dir=next==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[next]});
+  document.querySelectorAll('.header-cv').forEach(a=>a.setAttribute('aria-label',next==='ar'?'تحميل السيرة الذاتية PDF':'Download CV (PDF)'));
   document.querySelectorAll('[data-cv-link]').forEach(a=>{a.href=CV[next];if(a.hasAttribute('download'))a.setAttribute('download',CV[next].split('/').pop())});
   const cvPreview=document.getElementById('cvPreview');
   if(cvPreview){cvPreview.src=cvPreview.dataset[next+'Src'];cvPreview.alt=next==='ar'?'معاينة السيرة الذاتية بالعربية':'Preview of the English CV'}
@@ -51,8 +52,8 @@
  quickCard.addEventListener('click',e=>{if(e.target===quickCard)closeQuickCard()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(quickCard.classList.contains('open'))closeQuickCard();closeMenu()}});
 
- function closeMenu(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}
- menuBtn.addEventListener('click',()=>{let open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰'});
+ function closeMenu(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.querySelector('use').setAttribute('href','#i-menu')}
+ menuBtn.addEventListener('click',()=>{let open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.querySelector('use').setAttribute('href',open?'#i-x':'#i-menu')});
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menuBtn.contains(e.target))closeMenu()});
  document.getElementById('year').textContent=new Date().getFullYear();
