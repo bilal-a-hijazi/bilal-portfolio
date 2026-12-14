@@ -119,5 +119,36 @@ document.querySelectorAll('#skillFilters .filter').forEach(b=>b.setAttribute('ar
   if(entry.isIntersecting){document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}
  }),{rootMargin:'-35% 0px -55% 0px'}):null;
  if(sectionObserver)document.querySelectorAll('main section[id]').forEach(s=>sectionObserver.observe(s));
+ // pointer spotlight on cards
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('pointermove',e=>{
+   const c=e.target.closest&&e.target.closest('.project,.skill,.timeline-card,.training');
+   if(!c)return;const r=c.getBoundingClientRect();
+   c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
+ }
+ // skills: collapse long list on small screens
+ {
+  const grid=document.getElementById('skillsGrid');
+  if(grid){
+   const LIMIT=6,btn=document.createElement('button');
+   btn.type='button';btn.className='btn btn-ghost skills-more';btn.setAttribute('aria-expanded','false');
+   grid.after(btn);let open=false;
+   const label=()=>{
+    const ar=open?'عرض أقل':'عرض كل المهارات',en=open?'Show less':'Show all skills';
+    btn.dataset.ar=ar;btn.dataset.en=en;btn.textContent=lang==='ar'?ar:en;btn.setAttribute('aria-expanded',String(open));
+   };
+   const apply=()=>{
+    const vis=[...grid.querySelectorAll('.skill')].filter(c=>!c.hidden);
+    vis.forEach((c,i)=>c.classList.toggle('is-extra',i>=LIMIT));
+    grid.classList.toggle('is-collapsed',!open);
+    btn.hidden=vis.length<=LIMIT;label();
+   };
+   btn.addEventListener('click',()=>{open=!open;apply()});
+   document.querySelectorAll('#skillFilters .filter').forEach(b=>b.addEventListener('click',()=>{open=false;setTimeout(apply,0)}));
+   langBtn.addEventListener('click',()=>setTimeout(label,0));
+   apply();
+  }
+ }
  window.Portfolio={showToast};
 })();
