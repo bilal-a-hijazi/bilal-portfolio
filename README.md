@@ -51,8 +51,8 @@ HTML · CSS · JavaScript (no framework, no build step) · Cloudflare Workers ·
 ├── index.html
 ├── 404.html
 ├── assets/
-│   ├── css/        main.css · enhance.css · assistant.css
-│   ├── js/         main.js · assistant.js
+│   ├── css/        main.css · enhance.css · assistant.css · v2.css (تصميم التطريز · Tatreez design layer)
+│   ├── js/         main.js · fx.js · assistant.js
 │   ├── cv/         السيرتان PDF + المعاينات · CV PDFs and previews
 │   ├── images/     صور WebP محسّنة + بطاقة المشاركة · optimised WebP + share card
 │   └── favicon.svg

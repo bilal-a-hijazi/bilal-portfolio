@@ -4,15 +4,16 @@
  let lang='ar',toastTimer;
  const CV={ar:'assets/cv/Bilal-Hijazi-CV-ar.pdf',en:'assets/cv/Bilal-Hijazi-CV-en.pdf'};
  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
- const savedTheme=(()=>{try{return localStorage.getItem('bilal-portfolio-theme')}catch(e){return null}})();
+ const savedTheme=(()=>{try{return localStorage.getItem('bilal-theme-v2')}catch(e){return null}})();
+ const vt=fn=>{if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(fn);else fn()};
  function setTheme(theme){
   root.dataset.theme=theme;themeBtn.querySelector('use').setAttribute('href',theme==='dark'?'#i-sun':'#i-moon');
   themeBtn.title=theme==='dark'?'Switch to light mode':'Switch to dark mode';
-  document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0b0915':'#f5f3fb';
-  try{localStorage.setItem('bilal-portfolio-theme',theme)}catch(e){}
+  document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0C120F':'#F2F3EE';
+  try{localStorage.setItem('bilal-theme-v2',theme)}catch(e){}
  }
- setTheme(savedTheme==='light'?'light':'dark');
- themeBtn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+ setTheme(savedTheme==='dark'?'dark':'light');
+ themeBtn.addEventListener('click',()=>vt(()=>setTheme(root.dataset.theme==='dark'?'light':'dark')));
  function setLanguage(next){
   lang=next;root.lang=next;root.dir=next==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[next]});
@@ -38,8 +39,9 @@
   store.set('bilal-portfolio-lang',next);
   document.querySelector('meta[name="description"]').content=next==='ar'?'بلال أيمن حجازي — ملف أعمال شخصي، مهتم بهندسة البرمجيات والذكاء الاصطناعي والتجارب الرقمية.':"Bilal Ayman Hijazi — personal portfolio, interested in Software Engineering and Artificial Intelligence.";
   document.title=next==='ar'?'بلال أيمن حجازي | الملف الشخصي':'Bilal Ayman Hijazi | Personal Portfolio';
+  document.dispatchEvent(new Event('langchange'));
  }
- langBtn.addEventListener('click',()=>setLanguage(lang==='ar'?'en':'ar'));
+ langBtn.addEventListener('click',()=>vt(()=>setLanguage(lang==='ar'?'en':'ar')));
  {const q=new URLSearchParams(location.search).get('lang'),saved=store.get('bilal-portfolio-lang'),start=q||saved;if(start==='en')setLanguage('en')}
 
  const quickCard=document.getElementById('quickCard');
@@ -146,7 +148,7 @@ document.querySelectorAll('#skillFilters .filter').forEach(b=>b.setAttribute('ar
    };
    btn.addEventListener('click',()=>{open=!open;apply()});
    document.querySelectorAll('#skillFilters .filter').forEach(b=>b.addEventListener('click',()=>{open=false;setTimeout(apply,0)}));
-   langBtn.addEventListener('click',()=>setTimeout(label,0));
+   document.addEventListener('langchange',label);
    apply();
   }
  }
