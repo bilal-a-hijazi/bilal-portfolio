@@ -1,0 +1,82 @@
+/* ===== Palestinian tatreez-inspired accents — layered over the original portfolio ===== */
+:root{
+  --tatreez-red:#b85d52;
+  --tatreez-thread:color-mix(in srgb,var(--tatreez-red) 72%,var(--gold));
+}
+
+/* A floating glass navigation bar, while preserving every original link and control. */
+.header{
+  width:min(calc(var(--max) + 28px),calc(100% - 28px));
+  margin:12px auto 0;
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 12px 38px rgba(0,0,0,.12);
+}
+.header .nav{height:68px}
+.header.scrolled .nav{height:60px}
+@media(max-width:680px){
+  .header{width:calc(100% - 18px);margin-top:8px;border-radius:17px}
+  .header .nav{height:62px}
+}
+
+/* Small stitched mark beside the existing wordmark. */
+.logo{display:inline-flex;align-items:center;gap:2px}
+.logo:after{
+  content:"✣";
+  display:inline-block;
+  margin-inline-start:7px;
+  color:var(--tatreez-thread);
+  font-size:12px;
+  transform:rotate(12deg);
+}
+
+/* Arched portrait with a restrained, dashed embroidery outline. */
+.portrait-frame{
+  border-radius:46% 46% 28px 28px;
+  isolation:isolate;
+}
+.portrait-frame:before{
+  content:"";
+  position:absolute;
+  inset:-9px;
+  z-index:-1;
+  border:1px dashed color-mix(in srgb,var(--tatreez-thread) 78%,transparent);
+  border-radius:inherit;
+  pointer-events:none;
+}
+.portrait-frame img{border-radius:inherit}
+
+/* A quiet geometric thread motif under the hero; no extra markup required. */
+.hero:after{
+  content:"";
+  position:absolute;
+  bottom:18px;
+  inset-inline-start:50%;
+  width:164px;
+  height:9px;
+  transform:translateX(-50%);
+  opacity:.62;
+  pointer-events:none;
+  background:
+    linear-gradient(135deg,transparent 38%,var(--tatreez-thread) 39% 47%,transparent 48%) 0 0/18px 9px repeat-x,
+    linear-gradient(45deg,transparent 38%,var(--tatreez-thread) 39% 47%,transparent 48%) 9px 0/18px 9px repeat-x;
+}
+html[dir="rtl"] .hero:after{transform:translateX(50%)}
+@media(max-width:680px){
+  .hero:after{bottom:8px}
+  .portrait-frame:before{inset:-6px}
+}
+
+/* Subtle section markers echo the same visual language without changing the palette. */
+.section-head .kicker:after{
+  content:"";
+  width:5px;
+  height:5px;
+  margin-inline-start:2px;
+  background:var(--tatreez-thread);
+  transform:rotate(45deg);
+  opacity:.9;
+}
+@media(prefers-reduced-motion:reduce){
+  .logo:after{transform:none}
+}
