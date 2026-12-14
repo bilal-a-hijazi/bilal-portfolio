@@ -1,13 +1,11 @@
 /* ===== Visual enhancements (loaded after main.css) ===== */
 :root{--grad-brand:linear-gradient(110deg,var(--gold),var(--accent) 55%,var(--teal));--glow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent),0 18px 50px color-mix(in srgb,var(--accent) 18%,transparent)}
-
 /* Atmosphere: soft aurora behind the page */
 body:before{background:
   radial-gradient(60% 45% at 85% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
   radial-gradient(45% 40% at 5% 35%,color-mix(in srgb,var(--teal) 13%,transparent),transparent 70%),
   radial-gradient(40% 35% at 70% 90%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 70%)}
 html{scrollbar-color:color-mix(in srgb,var(--accent) 55%,transparent) transparent;scrollbar-width:thin}
-
 /* Header */
 .header{transition:background .3s,box-shadow .3s,border-color .3s}
 .header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
@@ -16,8 +14,9 @@ html{scrollbar-color:color-mix(in srgb,var(--accent) 55%,transparent) transparen
 .nav-links a{position:relative;padding-block:6px}
 .nav-links a:after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;border-radius:2px;background:var(--grad-brand);transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
 .nav-links a.active:after,.nav-links a:hover:after{transform:scaleX(1)}
-@media(max-width:680px){.nav-links a:after{display:none}.nav-links a.active{background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:10px}}
-
+@media(max-width:680px){.nav-links a:after{display:none}
+.nav-links a.active{background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:10px}
+}
 /* Hero */
 .hero h1{text-wrap:balance}
 .gradient-text{background:linear-gradient(100deg,var(--text) 0%,var(--gold) 45%,var(--accent) 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;animation:shine 8s ease-in-out infinite alternate}
@@ -28,33 +27,25 @@ html{scrollbar-color:color-mix(in srgb,var(--accent) 55%,transparent) transparen
 .btn-primary:hover{background-position:100% center;box-shadow:0 16px 36px color-mix(in srgb,var(--gold) 28%,transparent)}
 .metric{backdrop-filter:blur(10px);position:relative;overflow:hidden}
 .metric:before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:var(--grad-brand);opacity:.8}
-
 /* Section headings */
 .kicker{display:inline-flex;align-items:center;gap:10px}
 .kicker:before{content:"";width:26px;height:2px;border-radius:2px;background:var(--grad-brand)}
 .section-title{text-wrap:balance}
 section+section:before{content:"";position:absolute;top:0;inset-inline:0;margin-inline:auto;width:min(var(--max),calc(100% - 44px));height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-.cv-block{position:static}
-.cv-block:before{display:none}
-
 /* Cards */
 .surface{backdrop-filter:blur(6px)}
 .project,.skill,.timeline-card,.training,.profile-journey-card{position:relative}
 .project:hover,.skill:hover,.timeline-card:hover,.training:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--glow)}
 .skill-icon{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--teal) 14%,transparent))}
-.tag,.value-pill,.cv-tags span{transition:border-color .2s,color .2s}
 .tag:hover,.value-pill:hover{border-color:var(--accent);color:var(--text)}
 .training img{border-radius:14px;border:1px solid var(--line);transition:transform .35s ease}
 .training a:hover img{transform:scale(1.02)}
 .contact-link:hover{box-shadow:var(--glow)}
 .contact-panel{border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
-
 /* Staggered reveal inside grids */
 .reveal{transition-delay:calc(var(--i,0)*55ms)}
-
 /* Footer */
 .footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 6%,transparent))}
-
 /* Light theme refinements */
 html[data-theme="light"] body:before{background:
   radial-gradient(60% 45% at 85% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),
@@ -62,7 +53,16 @@ html[data-theme="light"] body:before{background:
 html[data-theme="light"] .surface{box-shadow:0 10px 30px rgba(57,37,88,.07)}
 html[data-theme="light"] .gradient-text{background-image:linear-gradient(100deg,#20172f 0%,#b47a19 48%,#7147c5 100%)}
 html[data-theme="light"] .btn-ghost,html[data-theme="light"] .icon-btn{box-shadow:0 2px 8px rgba(57,37,88,.06)}
-
-@media(prefers-reduced-motion:reduce){.gradient-text{animation:none}.reveal{transition-delay:0s}}
-@media print{.header,.top-btn,#bilal-ai-launcher,.progress{display:none!important}}
+@media(prefers-reduced-motion:reduce){.gradient-text{animation:none}
+.reveal{transition-delay:0s}
+}
+@media print{.header,.top-btn,#bilal-ai-launcher,.progress{display:none!important}
+}
 .floating-chip,.portrait-tag{z-index:3}
+
+/* ===== CV viewer ===== */
+.cv-viewer{display:grid;gap:26px;justify-items:center}
+.cv-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cv-paper{display:block;width:min(100%,780px);border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.35);transition:transform .35s ease,box-shadow .35s ease}
+.cv-paper:hover{transform:translateY(-4px);box-shadow:0 40px 90px color-mix(in srgb,var(--accent) 30%,transparent)}
+.cv-paper img{display:block;width:100%;height:auto}

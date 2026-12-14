@@ -34,7 +34,7 @@
 
 - واجهة عربية RTL مع تبديل فوري للإنجليزية، ويُحفظ اختيار اللغة والمظهر · Arabic RTL UI with an instant English switch; language and theme are remembered
 - مظهر داكن وفاتح · Dark and light themes
-- سيرة ذاتية قابلة للحفظ بصيغة PDF عبر الطباعة · CV that saves to PDF through the print dialog
+- سيرة ذاتية بصفحة واحدة PDF بالعربية والإنجليزية: التحميل والطباعة يفتحان نسخة لغة الزائر · One-page CV in Arabic and English; download and print follow the visitor's language
 - تصفية المهارات والمشاريع · Skill and project filters
 - مساعد ذكي يجيب عن أسئلة الزوار (Cloudflare Workers + Gemini) · AI assistant for visitor questions (Cloudflare Workers + Gemini)
 - متجاوب مع الجوال ويحترم «تقليل الحركة» · Responsive and respects reduced-motion
@@ -53,6 +53,7 @@ HTML · CSS · JavaScript (no framework, no build step) · Cloudflare Workers ·
 ├── assets/
 │   ├── css/        main.css · enhance.css · assistant.css
 │   ├── js/         main.js · assistant.js
+│   ├── cv/         السيرتان PDF + المعاينات · CV PDFs and previews
 │   ├── images/     صور WebP محسّنة + بطاقة المشاركة · optimised WebP + share card
 │   └── favicon.svg
 ├── worker/         Cloudflare Worker للمساعد الذكي · AI assistant Worker
@@ -73,6 +74,8 @@ python3 -m http.server 8000
 
 كل دفع إلى الفرع `main` ينشر الموقع تلقائياً على GitHub Pages.
 Every push to `main` deploys the site to GitHub Pages automatically.
+
+لتحديث السيرة الذاتية استبدل الملفين `assets/cv/Bilal-Hijazi-CV-ar.pdf` و`Bilal-Hijazi-CV-en.pdf` ثم حدّث صورتي المعاينة `preview-ar.webp` و`preview-en.webp`.
 
 لتعديل المحتوى غيّر `data-ar` و`data-en` معاً في `index.html`. معلومات المساعد الذكي في `worker/profile.js` (انظر `worker/README.md`).
 

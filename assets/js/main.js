@@ -2,6 +2,7 @@
  const root=document.documentElement,themeBtn=document.getElementById('themeBtn'),langBtn=document.getElementById('langBtn');
  const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks'),toast=document.getElementById('toast');
  let lang='ar',toastTimer;
+ const CV={ar:'assets/cv/Bilal-Hijazi-CV-ar.pdf',en:'assets/cv/Bilal-Hijazi-CV-en.pdf'};
  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
  const savedTheme=(()=>{try{return localStorage.getItem('bilal-portfolio-theme')}catch(e){return null}})();
  function setTheme(theme){
@@ -15,6 +16,9 @@
  function setLanguage(next){
   lang=next;root.lang=next;root.dir=next==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[next]});
+  document.querySelectorAll('[data-cv-link]').forEach(a=>{a.href=CV[next];if(a.hasAttribute('download'))a.setAttribute('download',CV[next].split('/').pop())});
+  const cvPreview=document.getElementById('cvPreview');
+  if(cvPreview){cvPreview.src=cvPreview.dataset[next+'Src'];cvPreview.alt=next==='ar'?'معاينة السيرة الذاتية بالعربية':'Preview of the English CV'}
   const websitePreview=document.getElementById('personalWebsitePreview');
   if(websitePreview){websitePreview.src=websitePreview.dataset[next+'Src'];websitePreview.alt=next==='ar'?'معاينة النسخة العربية من الموقع الشخصي':'Preview of the English version of the personal website';}
   const kingdomPreview=document.getElementById('kingdomProjectImage');
@@ -53,13 +57,19 @@
  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menuBtn.contains(e.target))closeMenu()});
  document.getElementById('year').textContent=new Date().getFullYear();
  const printCv=document.getElementById('printCv');
-  if(printCv){
-  const done=()=>document.body.classList.remove('print-cv');
-  window.addEventListener('afterprint',done);
-  printCv.addEventListener('click',()=>{
-   document.body.classList.add('print-cv');
-   showToast(lang==='en'?'In the print dialog, choose “Save as PDF”.':'من نافذة الطباعة اختر «حفظ بصيغة PDF».');
-   setTimeout(()=>window.print(),350);
+ if(printCv){
+  printCv.addEventListener('click',async()=>{
+   const url=CV[lang];
+   showToast(lang==='en'?'Opening the print dialog…':'جاري فتح نافذة الطباعة…');
+   const fallback=()=>window.open(url,'_blank','noopener');
+   try{
+    const res=await fetch(url);if(!res.ok)throw new Error('cv');
+    const blobUrl=URL.createObjectURL(await res.blob());
+    const frame=document.createElement('iframe');
+    frame.setAttribute('aria-hidden','true');frame.style.cssText='position:fixed;width:0;height:0;border:0;visibility:hidden';
+    frame.onload=()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}catch(e){fallback()}setTimeout(()=>{frame.remove();URL.revokeObjectURL(blobUrl)},60000)};
+    frame.src=blobUrl;document.body.appendChild(frame);
+   }catch(e){fallback()}
   });
  }
 
