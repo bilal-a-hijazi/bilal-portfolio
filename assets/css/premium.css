@@ -224,3 +224,26 @@ html[dir="ltr"] .hero h1>span:first-child{letter-spacing:-.01em}
  .project-grid>.featured-project .production-steps{grid-template-columns:1fr}
  .minhati-project-image::before{height:32px;font-size:11px}
 }
+
+/* ---------- skills v2: compact, color-coded by category ---------- */
+#skillsGrid .skill{--sk:var(--accent);display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-areas:"icon title" "icon level" "desc desc";column-gap:14px;row-gap:4px;align-content:start;padding:20px 22px 22px;position:relative;overflow:hidden}
+#skillsGrid .skill[data-category="ai"]{--sk:#a78bfa}
+#skillsGrid .skill[data-category="creative"]{--sk:#f5c66d}
+#skillsGrid .skill[data-category="professional"]{--sk:#58dfd0}
+#skillsGrid .skill[data-category="personal"]{--sk:#f49bb8}
+#skillsGrid .skill::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--sk),transparent);opacity:.55;transition:opacity .3s}
+#skillsGrid .skill:hover::before{opacity:1}
+#skillsGrid .skill:hover{border-color:color-mix(in srgb,var(--sk) 55%,var(--line))}
+#skillsGrid .skill-icon{grid-area:icon;margin:0;width:48px;height:48px;border-radius:14px;color:var(--sk);background:color-mix(in srgb,var(--sk) 14%,transparent);border:1px solid color-mix(in srgb,var(--sk) 32%,transparent)}
+#skillsGrid .skill h3{grid-area:title;align-self:center;margin:0;font-size:16.5px}
+#skillsGrid .skill-level{grid-area:level;justify-self:start;margin:0;padding:2px 10px;font-size:11.5px;color:color-mix(in srgb,var(--sk) 80%,var(--text,#fff));border-color:color-mix(in srgb,var(--sk) 35%,transparent);background:color-mix(in srgb,var(--sk) 8%,transparent)}
+#skillsGrid .skill p{grid-area:desc;margin:12px 0 0;font-size:13.5px;line-height:1.8;color:var(--muted)}
+#skillsGrid .skill:not(:has(.skill-level)) h3{grid-row:1/span 2}
+html[data-theme="light"] #skillsGrid .skill[data-category="creative"]{--sk:#b7791f}
+html[data-theme="light"] #skillsGrid .skill[data-category="professional"]{--sk:#0f8f84}
+html[data-theme="light"] #skillsGrid .skill[data-category="ai"]{--sk:#6d4fd8}
+html[data-theme="light"] #skillsGrid .skill[data-category="personal"]{--sk:#c2416f}
+/* legend under filters */
+.skills-toolbar .filter{transition:background .25s,border-color .25s,color .25s}
+#skillsGrid .skill[hidden]{display:none}
+@media(max-width:680px){#skillsGrid.is-collapsed .skill.is-extra{display:none}}
