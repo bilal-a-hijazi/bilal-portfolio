@@ -192,3 +192,7 @@ section{padding-block:clamp(72px,8vw,116px)}
 /* English headline: relax the tight tracking inherited from the Arabic-tuned rule */
 html[dir="ltr"] .hero h1{letter-spacing:-.028em;font-size:clamp(40px,5vw,72px)}
 html[dir="ltr"] .hero h1>span:first-child{letter-spacing:-.01em}
+
+/* Minhati poster (3:2) — full poster, never cropped */
+.project-grid>.featured-project .minhati-project-image{aspect-ratio:auto;max-height:620px;display:flex;justify-content:center;background:#0b1026;border-bottom:1px solid var(--line)}
+.featured-project .minhati-project-image img{width:100%;height:auto;max-height:620px;aspect-ratio:3/2;object-fit:contain}

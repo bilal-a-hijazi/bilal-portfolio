@@ -22,6 +22,8 @@
   if(cvPreview){cvPreview.src=cvPreview.dataset[next+'Src'];cvPreview.alt=next==='ar'?'معاينة السيرة الذاتية بالعربية':'Preview of the English CV'}
   const websitePreview=document.getElementById('personalWebsitePreview');
   if(websitePreview){websitePreview.src=websitePreview.dataset[next+'Src'];websitePreview.alt=next==='ar'?'معاينة النسخة العربية من الموقع الشخصي':'Preview of the English version of the personal website';}
+  const minhatiImg=document.getElementById('minhatiProjectImage');
+  if(minhatiImg){minhatiImg.src=minhatiImg.dataset[next+'Src'];minhatiImg.alt=minhatiImg.dataset[next+'Alt']}
   const kingdomPreview=document.getElementById('kingdomProjectImage');
   if(kingdomPreview){
    kingdomPreview.src=kingdomPreview.dataset[next+'Src'];
