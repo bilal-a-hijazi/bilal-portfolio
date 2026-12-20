@@ -51,8 +51,8 @@ HTML · CSS · JavaScript (no framework, no build step) · Cloudflare Workers ·
 ├── index.html
 ├── 404.html
 ├── assets/
-│   ├── css/        main.css · enhance.css · assistant.css
-│   ├── js/         main.js · assistant.js
+│   ├── css/        main.css · enhance.css · assistant.css · tatreez-accent.css · premium.css
+│   ├── js/         main.js · fx.js · assistant.js
 │   ├── cv/         السيرتان PDF + المعاينات · CV PDFs and previews
 │   ├── images/     صور WebP محسّنة + بطاقة المشاركة · optimised WebP + share card
 │   └── favicon.svg
@@ -76,6 +76,8 @@ python3 -m http.server 8000
 Every push to `main` deploys the site to GitHub Pages automatically.
 
 لتحديث السيرة الذاتية استبدل الملفين `assets/cv/Bilal-Hijazi-CV-ar.pdf` و`Bilal-Hijazi-CV-en.pdf` ثم حدّث صورتي المعاينة `preview-ar.webp` و`preview-en.webp`.
+
+بعد تعديل أي ملف CSS أو JS حدّث رقم `?v=` بجانبه في `index.html` حتى يتحدث الكاش عند الزوار.
 
 لتعديل المحتوى غيّر `data-ar` و`data-en` معاً في `index.html`. معلومات المساعد الذكي في `worker/profile.js` (انظر `worker/README.md`).
 
