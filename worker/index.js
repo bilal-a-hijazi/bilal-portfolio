@@ -1,10 +1,10 @@
 import { PROFILE } from "./profile.js";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const MAX_QUESTION_CHARS = 2000;
+const MAX_QUESTION_CHARS = 1000;
 const MAX_LEGACY_CHARS = 20000; // older page versions send one long combined message
-const MAX_HISTORY_TURNS = 12;
-const MAX_TURN_CHARS = 1500;
+const MAX_HISTORY_TURNS = 6;
+const MAX_TURN_CHARS = 1000;
 const RATE_LIMIT = { max: 12, windowMs: 60_000 };
 
 const ALLOWED_ORIGINS = [
@@ -16,6 +16,29 @@ const ALLOWED_ORIGINS = [
 ];
 
 const hits = new Map(); // best-effort per-isolate limiter
+const DAILY_GLOBAL_DEFAULT = 300;
+const DAILY_PER_IP_DEFAULT = 25;
+const bi = (ar, en) => ar + " / " + en;
+
+// Daily usage gate (Durable Object, atomic counters).
+async function dailyGate(env, ip, device) {
+  if (!env.COUNTER) return { ok: true, blocked: null };
+  const day = new Date().toISOString().slice(0, 10);
+  const deviceMax = Number(env.PER_DEVICE_DAILY) || 5;
+  const ipMax = device ? Number(env.PER_IP_DAILY) || 20 : Number(env.PER_IP_STRICT) || 5;
+  const globalMax = Number(env.DAILY_LIMIT) || 300;
+  try {
+    const stub = env.COUNTER.get(env.COUNTER.idFromName("usage"));
+    const res = await stub.fetch("https://counter/check", {
+      method: "POST",
+      body: JSON.stringify({ day, ip, device, deviceMax, ipMax, globalMax }),
+    });
+    return await res.json();
+  } catch (e) {
+    console.error("dailyGate error:", e && e.message);
+    return { ok: true, blocked: null };
+  }
+}
 
 function corsHeaders(origin) {
   const h = {
@@ -87,14 +110,20 @@ export default {
       return json({ status: "success", message: "Bilal AI Assistant API is running." }, 200, origin);
     if (url.pathname !== "/chat") return json({ error: "Not found" }, 404, origin);
     if (request.method !== "POST") return json({ error: "Method not allowed. Use POST." }, 405, origin);
-    // Browsers always send Origin on cross-origin POSTs. Requests without it (curl, scripts)
-    // are not coming from the site, so refuse them before they spend Gemini quota.
-    // Note: Origin can be forged outside a browser, so this is a first filter, not full protection.
-    if (!origin) return json({ error: "Origin required." }, 403, origin);
+    if (!origin) return json({ error: "Origin not allowed." }, 403, origin);
     if (!env.GEMINI_API_KEY) return json({ error: "Gemini API key is not configured." }, 500, origin);
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    if (limited(ip)) return json({ error: "Too many requests. Please wait a minute and try again." }, 429, origin);
+    let over = limited(ip);
+    if (!over && env.RATE_LIMITER) {
+      try {
+        const { success } = await env.RATE_LIMITER.limit({ key: ip });
+        over = !success;
+      } catch (e) {
+        console.error("rate limiter error:", e && e.message);
+      }
+    }
+    if (over) return json({ error: bi("طلبات كثيرة خلال وقت قصير، انتظر دقيقة وحاول مجدداً.", "Too many requests. Please wait a minute and try again.") }, 429, origin);
 
     let body;
     try {
@@ -109,13 +138,20 @@ export default {
       return json({ error: "Message is too long." }, 400, origin);
 
     const lang = body.language === "en" ? "English" : body.language === "ar" ? "Arabic" : null;
+    const L = (ar, en) => (body.language === "en" ? en : ar);
+    const device = typeof body.deviceId === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.deviceId) ? body.deviceId : null;
+    const gate = await dailyGate(env, ip, device);
+    if (gate.blocked === "device" || gate.blocked === "ip")
+      return json({ error: L("وصلت للحد المسموح من الأسئلة اليوم. يمكنك المحاولة غداً أو التواصل مع بلال مباشرة على bilal.ayman.hijazi@gmail.com", "You have reached today's question limit. Please try again tomorrow or email Bilal directly at bilal.ayman.hijazi@gmail.com") }, 429, origin);
+    if (gate.blocked === "global")
+      return json({ error: L("وصل المساعد للحد اليومي من الاستخدام. حاول غداً أو راسل بلال مباشرة على bilal.ayman.hijazi@gmail.com", "The assistant has reached its daily usage limit. Please try again tomorrow or email Bilal directly at bilal.ayman.hijazi@gmail.com") }, 429, origin);
     const system = PROFILE + (lang ? `\nأجب هذه المرة باللغة: ${lang}.` : "");
     const model = env.MODEL || DEFAULT_MODEL;
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     const payload = {
       systemInstruction: { parts: [{ text: system }] },
       contents: buildContents(body),
-      generationConfig: { temperature: 0.4, maxOutputTokens: 800 },
+      generationConfig: { temperature: 0.4, maxOutputTokens: 2048 },
     };
 
     let lastError = null;
@@ -133,6 +169,8 @@ export default {
             await wait(800 * (attempt + 1));
             continue;
           }
+          if (res.status === 429)
+            return json({ error: L("المساعد مشغول حالياً بسبب كثرة الاستخدام، حاول بعد قليل.", "The assistant is busy right now. Please try again shortly.") }, 429, origin);
           return json({ error: "The assistant is temporarily unavailable. Please try again." }, 502, origin);
         }
         const answer = result?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
@@ -144,7 +182,7 @@ export default {
             origin,
           );
         }
-        return json({ status: "success", reply: cleanAnswer(answer), model }, 200, origin);
+        return json({ status: "success", reply: cleanAnswer(answer), model, remaining: typeof gate.remaining === "number" ? gate.remaining : undefined }, 200, origin);
       } catch (e) {
         lastError = e?.message || "Connection error.";
         if (attempt < 2) await wait(800 * (attempt + 1));
@@ -154,3 +192,42 @@ export default {
     return json({ error: "Unable to reach the assistant. Please try again later." }, 503, origin);
   },
 };
+
+export class UsageCounter {
+  constructor(state) {
+    this.state = state;
+  }
+  async fetch(request) {
+    const { day, ip, device, deviceMax, ipMax, globalMax } = await request.json();
+    const s = this.state.storage;
+    const gKey = "g:" + day;
+    const iKey = "i:" + day + ":" + ip;
+    const dKey = device ? "d:" + day + ":" + device : null;
+
+    const last = await s.get("lastClean");
+    if (last !== day) {
+      const all = await s.list();
+      const stale = [];
+      for (const k of all.keys()) if (k !== "lastClean" && k.split(":")[1] !== day) stale.push(k);
+      for (let n = 0; n < stale.length; n += 128) await s.delete(stale.slice(n, n + 128));
+      await s.put("lastClean", day);
+    }
+
+    const m = await s.get(dKey ? [gKey, iKey, dKey] : [gKey, iKey]);
+    const g = m.get(gKey) || 0;
+    const i = m.get(iKey) || 0;
+    const d = dKey ? m.get(dKey) || 0 : 0;
+
+    let blocked = null;
+    if (dKey && d >= deviceMax) blocked = "device";
+    else if (i >= ipMax) blocked = "ip";
+    else if (g >= globalMax) blocked = "global";
+    if (blocked) return new Response(JSON.stringify({ ok: false, blocked, remaining: 0 }));
+
+    const entries = { [gKey]: g + 1, [iKey]: i + 1 };
+    if (dKey) entries[dKey] = d + 1;
+    await s.put(entries);
+    const remaining = Math.max(0, Math.min(dKey ? deviceMax - (d + 1) : ipMax - (i + 1), ipMax - (i + 1)));
+    return new Response(JSON.stringify({ ok: true, blocked: null, remaining }));
+  }
+}
