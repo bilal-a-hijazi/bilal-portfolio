@@ -16,6 +16,26 @@
   const REQUEST_TIMEOUT_MS=45000;
  const isAr=()=>document.documentElement.lang!=='en';
  const tr=(ar,en)=>isAr()?ar:en;
+ const getDeviceId=()=>{try{let v=localStorage.getItem('bilal_ai_did');if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('bilal_ai_did',v)}return v}catch(_){return ''}};
+ const LINK_RE=/(https?:\/\/[^\s<>"']+|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|(?:www\.)?(?:linkedin\.com|github\.com|[a-z0-9-]+\.github\.io)\/[^\s<>"']*)/gi;
+ const linkStyle=document.createElement('style');
+ linkStyle.textContent='.bilal-ai-link{display:inline-block;max-width:100%;direction:ltr;unicode-bidi:isolate;word-break:break-all;color:#1d4ed8!important;text-decoration:underline;font-weight:600}:root[data-theme="dark"] .bilal-ai-link{color:#93c5fd!important}';
+ document.head.appendChild(linkStyle);
+ function renderText(el,value){
+  el.replaceChildren();
+  const text=String(value);let last=0;
+  for(const m of text.matchAll(LINK_RE)){
+   const raw=m[0].replace(/[.,،؛:!؟)»"'\]]+$/,'');
+   if(m.index>last)el.append(text.slice(last,m.index));
+   const isMail=/^[^\s@\/]+@[^\s@\/]+$/.test(raw);
+   const a=document.createElement('a');
+   a.href=isMail?'mailto:'+raw:(/^https?:/i.test(raw)?raw:'https://'+raw);
+   a.textContent=raw;a.className='bilal-ai-link';
+   if(!isMail){a.target='_blank';a.rel='noopener noreferrer';}
+   el.append(a);last=m.index+raw.length;
+  }
+  if(last<text.length)el.append(text.slice(last));
+ }
  const open=()=>{panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()};
  const shut=()=>{panel.classList.remove('open');launcher.setAttribute('aria-expanded','false')};
  launcher.addEventListener('click',()=>panel.classList.contains('open')?shut():open());
@@ -60,7 +80,7 @@
  function setMessageText(el,value,showContact=false){
   const body=el.querySelector('.bilal-ai-msg-text');
   if(body){
-   body.textContent=value;el.classList.remove('is-waiting');
+   renderText(body,value);el.classList.remove('is-waiting');
    const header=el.querySelector('.bilal-ai-msg-header');if(header)header.hidden=false;
    el.querySelector('#bilal-ai-contact')?.remove();
    if(showContact){
@@ -144,7 +164,7 @@
    const prior=history.slice(0,-1).slice(-12).map(t=>({role:t.role,content:String(t.content||'').slice(0,1500)}));
    const res=await fetch(ENDPOINT,{
     method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-    body:JSON.stringify({message:question.slice(0,2000),history:prior,language:isAr()?'ar':'en'})
+    body:JSON.stringify({message:question.slice(0,2000),history:prior,language:isAr()?'ar':'en',deviceId:getDeviceId()})
    });
    let data={};try{data=await res.json()}catch(_){throw new Error(tr('وصل رد غير مفهوم من الخادم.','The server returned an unreadable response.'))}
    if(!res.ok)throw new Error(data.error||data.message||tr('تعذر الاتصال بالمساعد. حاول مرة أخرى.','Could not reach the assistant. Please try again.'));
