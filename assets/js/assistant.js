@@ -77,7 +77,9 @@
  function startNewChat(){
   if(busy)return;history=[];input.value='';messages.replaceChildren();
   const greeting=document.createElement('div');greeting.className='bilal-ai-msg bot';greeting.id='bilal-ai-welcome';
-  greeting.textContent=isAr()?'مرحباً! أنا المساعد الذكي الخاص بملف بلال. اسألني عن تعليمه أو مهاراته أو مشاريعه.':'Hello! I’m the AI assistant for Bilal’s profile. Ask me about his education, skills or projects.';
+  const greetAr='مرحباً! أنا المساعد الذكي الخاص بملف بلال. اسألني عن تعليمه أو مهاراته أو مشاريعه، وسأجيبك اعتماداً على المعلومات المتاحة في هذه الصفحة.',
+   greetEn='Hello! I’m the AI assistant for Bilal’s profile. Ask about his education, skills or projects, and I’ll answer using the information available on this page.';
+  greeting.dataset.ar=greetAr;greeting.dataset.en=greetEn;greeting.textContent=isAr()?greetAr:greetEn;
   messages.appendChild(greeting);input.focus();
  }
  newChat?.addEventListener('click',startNewChat);
@@ -102,7 +104,7 @@
      if(next)pairs.push({question:prior[i].content,answer:next.content});
     }
    }
-   return pairs.length?(isAr()?'هذه الأسئلة وإجابات المساعد عليها في المحادثة الحالية، بالترتيب:\n\n':'Here are the questions and the assistant answers from this chat, in order:\n\n')+pairs.map((x,i)=>(i+1)+'. السؤال: '+x.question+'\nالإجابة: '+x.answer).join('\n\n'):(isAr()?'لا توجد أسئلة سابقة أُجيب عنها في هذه المحادثة.':'There are no earlier answered questions in this chat.');
+   return pairs.length?(isAr()?'هذه الأسئلة وإجابات المساعد عليها في المحادثة الحالية، بالترتيب:\n\n':'Here are the questions and the assistant answers from this chat, in order:\n\n')+pairs.map((x,i)=>(i+1)+'. '+tr('السؤال: ','Question: ')+x.question+'\n'+tr('الإجابة: ','Answer: ')+x.answer).join('\n\n'):(isAr()?'لا توجد أسئلة سابقة أُجيب عنها في هذه المحادثة.':'There are no earlier answered questions in this chat.');
   }
   if(asksAll){
    return userTurns.length?(isAr()?'هذه الأسئلة التي طرحتها قبل هذا السؤال في المحادثة الحالية، بالترتيب:\n':'These are the questions you asked before this one, in order:\n')+userTurns.map((v,i)=>(i+1)+'. '+v).join('\n'):(isAr()?'لا توجد أسئلة سابقة في سجل هذه المحادثة.':'There are no earlier questions in this chat.');

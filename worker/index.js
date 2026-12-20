@@ -87,6 +87,10 @@ export default {
       return json({ status: "success", message: "Bilal AI Assistant API is running." }, 200, origin);
     if (url.pathname !== "/chat") return json({ error: "Not found" }, 404, origin);
     if (request.method !== "POST") return json({ error: "Method not allowed. Use POST." }, 405, origin);
+    // Browsers always send Origin on cross-origin POSTs. Requests without it (curl, scripts)
+    // are not coming from the site, so refuse them before they spend Gemini quota.
+    // Note: Origin can be forged outside a browser, so this is a first filter, not full protection.
+    if (!origin) return json({ error: "Origin required." }, 403, origin);
     if (!env.GEMINI_API_KEY) return json({ error: "Gemini API key is not configured." }, 500, origin);
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";

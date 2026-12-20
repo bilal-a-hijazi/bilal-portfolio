@@ -29,9 +29,6 @@
    kingdomPreview.src=kingdomPreview.dataset[next+'Src'];
    kingdomPreview.alt=next==='ar'?'صورة مشروع مملكة الحكايات باللغة العربية':'Kingdom of Stories project image in English';
   }
-  const overallGrade=document.getElementById('cv-overall-grade'),itGrade=document.getElementById('cv-it-grade');
-  if(overallGrade)overallGrade.textContent=next==='ar'?'المعدل العام: 85.1%' : '85.1% Overall Average';
-  if(itGrade)itGrade.textContent=next==='ar'?'تكنولوجيا المعلومات: 93/100' : '93/100 Information Technology';
   const assistantInput=document.getElementById('bilal-ai-input');
   if(assistantInput){assistantInput.placeholder=next==='ar'?'اكتب سؤالك هنا...' : 'Type your question here...';assistantInput.setAttribute('aria-label',next==='ar'?'اكتب سؤالك':'Type your question');}
   const assistantClose=document.getElementById('bilal-ai-close');if(assistantClose)assistantClose.setAttribute('aria-label',next==='ar'?'إغلاق':'Close');
@@ -77,10 +74,6 @@
  }
 
  function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
- document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(btn.dataset.copy);showToast(lang==='ar'?'تم نسخ البريد الإلكتروني':'Email copied')}
-  catch(e){showToast(btn.dataset.copy)}
- }));
 document.querySelectorAll('#skillFilters .filter').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('active')?'true':'false'));
  document.querySelectorAll('#skillFilters .filter').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('#skillFilters .filter').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});btn.classList.add('active');btn.setAttribute('aria-pressed','true');
