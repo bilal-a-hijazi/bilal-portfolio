@@ -45,3 +45,19 @@
 #bilal-ai-quota.low .q-text{color:#d97706}
 #bilal-ai-quota.low .q-dots i.on{background:#d97706;border-color:#d97706}
 #bilal-ai-input:disabled{opacity:.6;cursor:not-allowed}
+/* Professional assistant icon */
+#bilal-ai-launcher{width:60px;height:60px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(150deg,#8266f2 0%,#5a42cf 55%,#4630b0 100%);box-shadow:0 12px 30px rgba(70,48,176,.42),0 2px 6px rgba(20,12,60,.25),inset 0 1px 0 rgba(255,255,255,.28)}
+#bilal-ai-launcher:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 36px rgba(70,48,176,.5),0 2px 8px rgba(20,12,60,.28),inset 0 1px 0 rgba(255,255,255,.32)}
+#bilal-ai-launcher:focus-visible{outline:3px solid rgba(139,92,246,.55);outline-offset:3px}
+#bilal-ai-launcher .ai-ico{width:32px;height:32px;grid-area:1/1;transition:opacity .2s ease,transform .25s ease}
+#bilal-ai-launcher .ai-ico-close{opacity:0;transform:rotate(-70deg) scale(.6)}
+#bilal-ai-launcher[aria-expanded="true"] .ai-ico-chat{opacity:0;transform:rotate(70deg) scale(.6)}
+#bilal-ai-launcher[aria-expanded="true"] .ai-ico-close{opacity:1;transform:none}
+#bilal-ai-launcher::after{content:"";position:absolute;top:1px;inset-inline-end:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2.5px solid var(--bg,#0d0a18);box-sizing:border-box}
+#bilal-ai-launcher::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(139,92,246,.55);opacity:0;animation:aiPulse 3.2s ease-out infinite;pointer-events:none}
+#bilal-ai-launcher[aria-expanded="true"]::before{animation:none}
+@keyframes aiPulse{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.5);opacity:0}}
+#bilal-ai-avatar{position:relative;width:42px;height:42px;border-radius:50%;background:linear-gradient(150deg,#8266f2,#4630b0);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px rgba(70,48,176,.35)}
+#bilal-ai-avatar svg{width:24px;height:24px}
+#bilal-ai-avatar::after{content:"";position:absolute;bottom:0;inset-inline-end:0;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--surface,#171229);box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){#bilal-ai-launcher::before{animation:none}#bilal-ai-launcher .ai-ico{transition:none}}
