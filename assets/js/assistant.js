@@ -36,7 +36,7 @@
   }
   if(last<text.length)el.append(text.slice(last));
  }
- const open=()=>{panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()};
+ const open=()=>{renderQuota();panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()};
  const shut=()=>{panel.classList.remove('open');launcher.setAttribute('aria-expanded','false')};
  launcher.addEventListener('click',()=>panel.classList.contains('open')?shut():open());
  close?.addEventListener('click',shut);
@@ -44,6 +44,29 @@
  document.querySelectorAll('.bilal-ai-suggestion').forEach(button=>button.addEventListener('click',()=>{
   input.value=isAr()?button.dataset.qAr:button.dataset.qEn;form.requestSubmit();
  }));
+ const QUOTA_MAX=5,QUOTA_KEY='bilal_ai_quota';
+ const utcDay=()=>new Date().toISOString().slice(0,10);
+ const readQuota=()=>{try{const q=JSON.parse(localStorage.getItem(QUOTA_KEY)||'null');if(q&&q.d===utcDay()&&Number.isFinite(q.r))return Math.max(0,Math.min(QUOTA_MAX,q.r))}catch(_){}return QUOTA_MAX};
+ const writeQuota=r=>{try{localStorage.setItem(QUOTA_KEY,JSON.stringify({d:utcDay(),r}))}catch(_){}};
+ input.maxLength=1000;
+ const quotaEl=document.createElement('div');quotaEl.id='bilal-ai-quota';quotaEl.setAttribute('aria-live','polite');
+ const quotaDots=document.createElement('span');quotaDots.className='q-dots';quotaDots.setAttribute('aria-hidden','true');
+ for(let i=0;i<QUOTA_MAX;i++)quotaDots.append(document.createElement('i'));
+ const quotaText=document.createElement('span');quotaText.className='q-text';
+ quotaEl.append(quotaDots,quotaText);form.parentNode.insertBefore(quotaEl,form);
+ function renderQuota(){
+  const r=readQuota(),out=r<=0;
+  [...quotaDots.children].forEach((d,i)=>d.classList.toggle('on',i<r));
+  quotaEl.classList.toggle('low',r<=1);
+  quotaText.textContent=out
+   ?tr('انتهت أسئلتك لليوم. عُد غداً أو راسل بلال مباشرة.','You have used all your questions for today. Come back tomorrow or email Bilal directly.')
+   :tr('الأسئلة المتبقية اليوم: '+r+' من '+QUOTA_MAX,'Questions left today: '+r+' of '+QUOTA_MAX);
+  input.disabled=out;send.disabled=out||busy;
+  if(out){if(!input.dataset.qPrev)input.dataset.qPrev=input.placeholder;input.placeholder=tr('انتهت أسئلة اليوم','No questions left today');}
+  else if(input.dataset.qPrev){input.placeholder=input.dataset.qPrev;delete input.dataset.qPrev;}
+ }
+ renderQuota();
+ new MutationObserver(renderQuota).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  function addMessage(text,who){
   const el=document.createElement('div');el.className='bilal-ai-msg '+who;
   const body=document.createElement('div');body.className='bilal-ai-msg-text';body.textContent=text;
@@ -156,7 +179,8 @@
   busy=true;send.disabled=true;send.setAttribute('aria-busy','true');
   addMessage(question,'user');history.push({role:'user',content:question});
   const localAnswer=getConversationAnswer(question);
-  if(localAnswer){const local=addMessage('', 'bot');setMessageText(local,localAnswer);history.push({role:'assistant',content:localAnswer});busy=false;send.disabled=false;send.removeAttribute('aria-busy');messages.scrollTop=messages.scrollHeight;return;}
+  if(localAnswer){const local=addMessage('', 'bot');setMessageText(local,localAnswer);history.push({role:'assistant',content:localAnswer});busy=false;send.disabled=false;send.removeAttribute('aria-busy');messages.scrollTop=messages.scrollHeight;renderQuota();return;}
+  if(readQuota()<=0){const m=addMessage('','bot');setMessageText(m,quotaText.textContent);history.pop();busy=false;renderQuota();return;}
   const waiting=addMessage(tr('جارٍ الحصول على الإجابة','Getting the answer'),'bot');waiting.classList.add('is-waiting');
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT_MS);
@@ -164,9 +188,10 @@
    const prior=history.slice(0,-1).slice(-12).map(t=>({role:t.role,content:String(t.content||'').slice(0,1500)}));
    const res=await fetch(ENDPOINT,{
     method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-    body:JSON.stringify({message:question.slice(0,2000),history:prior,language:isAr()?'ar':'en',deviceId:getDeviceId()})
+    body:JSON.stringify({message:question.slice(0,1000),history:prior,language:isAr()?'ar':'en',deviceId:getDeviceId()})
    });
    let data={};try{data=await res.json()}catch(_){throw new Error(tr('وصل رد غير مفهوم من الخادم.','The server returned an unreadable response.'))}
+   if(res.status===429&&/للحد المسموح|للحد اليومي|question limit|daily usage limit/i.test(String(data.error||'')))writeQuota(0);
    if(!res.ok)throw new Error(data.error||data.message||tr('تعذر الاتصال بالمساعد. حاول مرة أخرى.','Could not reach the assistant. Please try again.'));
    const rawAnswer=typeof data.reply==='string'?data.reply:(typeof data.answer==='string'?data.answer:'');
    if((data.status&&data.status!=='success')||!rawAnswer.trim())throw new Error(data.error||tr('لم تصل إجابة صالحة. حاول مرة أخرى.','No valid answer was returned. Please try again.'));
@@ -175,6 +200,7 @@
    if(!answer)throw new Error(tr('لم تصل إجابة واضحة. حاول مرة أخرى.','No clear answer was returned. Please try again.'));
    setMessageText(waiting,answer,needsBilal);
    history.push({role:'assistant',content:answer});
+   writeQuota(typeof data.remaining==='number'?Math.max(0,Math.min(QUOTA_MAX,data.remaining)):Math.max(0,readQuota()-1));
    if(history.length>MAX_HISTORY_MESSAGES)history=history.slice(-MAX_HISTORY_MESSAGES);
   }catch(error){
    setMessageText(waiting,error.name==='AbortError'
@@ -182,7 +208,7 @@
     :(error.message||tr('حدث خطأ في الاتصال. حاول مرة أخرى لاحقاً.','A connection error occurred. Please try again later.')));
    history.pop();
   }finally{
-   clearTimeout(timeout);busy=false;send.disabled=false;send.removeAttribute('aria-busy');
+   clearTimeout(timeout);busy=false;send.disabled=false;send.removeAttribute('aria-busy');renderQuota();
    messages.scrollTop=messages.scrollHeight;input.focus();
   }
  }
