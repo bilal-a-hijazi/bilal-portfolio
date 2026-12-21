@@ -89,8 +89,23 @@
   const i=Number(b.dataset.i);sugUsed.add(i);
   input.value=tr(SUG_POOL[i][0],SUG_POOL[i][1]);form.requestSubmit();
  });
+ const BIO={
+  ar:'بلال أيمن حجازي، خريج الثانوية العامة (الفرع العلمي، 2024) من قطاع غزة، بمعدل 85.1% ودرجة 93/100 في تكنولوجيا المعلومات. طوّر بمساعدة أدوات الذكاء الاصطناعي منصة «منحتي AI» وموقعه الشخصي ثنائي اللغة، وأنتج فيديو «مملكة الحكايات». يتقدم لمنح دراسية لدراسة بكالوريوس هندسة البرمجيات.\nللتواصل: bilal.ayman.hijazi@gmail.com\nhttps://www.linkedin.com/in/bilal-a-hijazi',
+  en:'Bilal Ayman Hijazi is a 2024 high school graduate (Scientific Stream) from the Gaza Strip, with an overall average of 85.1% and 93/100 in Information Technology. With the help of AI tools he built the Minhati AI scholarship platform and his bilingual personal website, and produced the short video “Kingdom of Stories”. He is applying for scholarships to study a Bachelor’s in Software Engineering.\nContact: bilal.ayman.hijazi@gmail.com\nhttps://www.linkedin.com/in/bilal-a-hijazi'
+ };
+ const bioBtn=document.createElement('button');bioBtn.type='button';bioBtn.id='bilal-ai-bio';
+ const renderBio=()=>{bioBtn.textContent=tr('📋 انسخ نبذة جاهزة عن بلال','📋 Copy a ready-made bio')};
+ renderBio();sugBox?.after(bioBtn);
+ bioBtn.addEventListener('click',async()=>{
+  const value=isAr()?BIO.ar:BIO.en;
+  try{
+   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
+   else{const a=document.createElement('textarea');a.value=value;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;width:2px;height:2px;opacity:.01;font-size:16px';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw new Error('copy-failed')}
+   showToast(tr('تم نسخ النبذة','Bio copied'));
+  }catch(_){showToast(tr('تعذر النسخ. حاول مجدداً.','Copy failed. Please try again.'))}
+ });
  renderSuggestions();
- new MutationObserver(()=>{renderQuota();renderSuggestions()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ new MutationObserver(()=>{renderQuota();renderSuggestions();renderBio()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  function addMessage(text,who){
   const el=document.createElement('div');el.className='bilal-ai-msg '+who;
   const body=document.createElement('div');body.className='bilal-ai-msg-text';body.textContent=text;
