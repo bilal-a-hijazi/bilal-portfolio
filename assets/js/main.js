@@ -146,4 +146,5 @@ document.querySelectorAll('#skillFilters .filter').forEach(b=>b.setAttribute('ar
   }
  }
  window.Portfolio={showToast};
+ {const sb=document.getElementById("shareSite");if(sb)sb.addEventListener("click",async()=>{const url=location.origin+location.pathname,data={title:document.title,url};try{if(navigator.share){await navigator.share(data);return}if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url)}else{const a=document.createElement("textarea");a.value=url;a.style.cssText="position:fixed;opacity:.01";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}showToast(lang==="en"?"Link copied":"تم نسخ الرابط")}catch(e){if(e&&e.name!=="AbortError")showToast(lang==="en"?"Could not copy the link":"تعذر نسخ الرابط")}})}
 })();

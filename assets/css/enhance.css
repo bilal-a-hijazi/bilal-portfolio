@@ -140,3 +140,7 @@ a.contact-link:hover .contact-go{color:var(--text)}
 .journey-card h4{margin:0 0 4px;font-size:15px;line-height:1.5}
 .journey-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75}
 @media(max-width:560px){.journey-item{padding-inline-start:30px}.journey-card{padding:12px 13px}}
+/* Lessons + share */
+.lesson{display:flex;gap:10px;align-items:flex-start;margin:14px 0;padding:11px 14px;border-radius:12px;border-inline-start:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 7%,transparent);font-size:13px;line-height:1.75;color:var(--muted)}
+.lesson b{color:var(--gold);white-space:nowrap;font-size:12px}
+button.contact-link{width:100%;font:inherit;color:inherit;text-align:start;cursor:pointer}

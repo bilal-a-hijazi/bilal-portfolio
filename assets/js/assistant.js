@@ -104,6 +104,21 @@
    showToast(tr('تم نسخ النبذة','Bio copied'));
   }catch(_){showToast(tr('تعذر النسخ. حاول مجدداً.','Copy failed. Please try again.'))}
  });
+ const TR_LANGS=[['English','الإنجليزية','English'],['Turkish','التركية','Türkçe'],['Arabic','العربية','العربية']];
+ function attachTranslate(el){
+  messages.querySelectorAll('.bilal-ai-trans').forEach(x=>x.remove());
+  const header=el.querySelector('.bilal-ai-msg-header');if(!header)return;
+  const sel=document.createElement('select');sel.className='bilal-ai-trans';
+  sel.setAttribute('aria-label',tr('ترجمة الإجابة','Translate the answer'));
+  const first=document.createElement('option');first.value='';first.textContent=tr('🌐 ترجمة','🌐 Translate');sel.append(first);
+  TR_LANGS.forEach(([v,ar,nat])=>{const o=document.createElement('option');o.value=v;o.textContent=isAr()?ar:nat;sel.append(o)});
+  sel.addEventListener('change',()=>{
+   const i=sel.selectedIndex-1;sel.selectedIndex=0;if(i<0||busy)return;
+   const [v,ar]=TR_LANGS[i];
+   ask(isAr()?'ترجم إجابتك الأخيرة إلى '+ar+'.':'Translate your last answer into '+v+'. Output only the translation.');
+  });
+  header.insertBefore(sel,header.lastElementChild);
+ }
  renderSuggestions();
  new MutationObserver(()=>{renderQuota();renderSuggestions();renderBio()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  function addMessage(text,who){
@@ -238,6 +253,7 @@
    const answer=rawAnswer.replace(/\s*\[\[NEED_BILAL\]\]\s*/g,'').trim();
    if(!answer)throw new Error(tr('لم تصل إجابة واضحة. حاول مرة أخرى.','No clear answer was returned. Please try again.'));
    setMessageText(waiting,answer,needsBilal);
+   attachTranslate(waiting);
    history.push({role:'assistant',content:answer});
    writeQuota(typeof data.remaining==='number'?Math.max(0,Math.min(QUOTA_MAX,data.remaining)):Math.max(0,readQuota()-1));
    if(history.length>MAX_HISTORY_MESSAGES)history=history.slice(-MAX_HISTORY_MESSAGES);
