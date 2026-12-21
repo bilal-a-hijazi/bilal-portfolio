@@ -113,9 +113,9 @@ a.contact-link:hover .contact-go{color:var(--text)}
 
 /* ===== Pointer spotlight on cards (fine pointers only) ===== */
 @media(hover:hover) and (pointer:fine){
-.project,.skill,.timeline-card,.training,.contact-link{--mx:50%;--my:50%}
-.project:after,.skill:after,.timeline-card:after,.training:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%)}
-.project:hover:after,.skill:hover:after,.timeline-card:hover:after,.training:hover:after{opacity:1}
+.project,.skill,.timeline-card,.training,.contact-link,.journey-card{--mx:50%;--my:50%;position:relative}
+.project:after,.skill:after,.timeline-card:after,.training:after,.journey-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%)}
+.project:hover:after,.skill:hover:after,.timeline-card:hover:after,.training:hover:after,.journey-card:hover:after{opacity:1}
 }
 
 /* ===== Skills: show more (mobile) ===== */

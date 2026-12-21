@@ -39,6 +39,7 @@
  const open=()=>{renderQuota();panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()};
  const shut=()=>{panel.classList.remove('open');launcher.setAttribute('aria-expanded','false')};
  launcher.addEventListener('click',()=>panel.classList.contains('open')?shut():open());
+ window.BilalAssistant={open:()=>{if(!panel.classList.contains('open'))open()},ask:q=>{if(!panel.classList.contains('open'))open();if(busy)return;input.value=String(q||'').slice(0,1000);form.requestSubmit()}};
  close?.addEventListener('click',shut);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
  const QUOTA_MAX=5,QUOTA_KEY='bilal_ai_quota';

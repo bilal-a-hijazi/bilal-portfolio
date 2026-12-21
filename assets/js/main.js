@@ -117,7 +117,7 @@ document.querySelectorAll('#skillFilters .filter').forEach(b=>b.setAttribute('ar
  // pointer spotlight on cards
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   document.addEventListener('pointermove',e=>{
-   const c=e.target.closest&&e.target.closest('.project,.skill,.timeline-card,.training');
+   const c=e.target.closest&&e.target.closest(".project,.skill,.timeline-card,.training,.journey-card");
    if(!c)return;const r=c.getBoundingClientRect();
    c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
   },{passive:true});
