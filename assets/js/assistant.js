@@ -41,9 +41,6 @@
  launcher.addEventListener('click',()=>panel.classList.contains('open')?shut():open());
  close?.addEventListener('click',shut);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
- document.querySelectorAll('.bilal-ai-suggestion').forEach(button=>button.addEventListener('click',()=>{
-  input.value=isAr()?button.dataset.qAr:button.dataset.qEn;form.requestSubmit();
- }));
  const QUOTA_MAX=5,QUOTA_KEY='bilal_ai_quota';
  const utcDay=()=>new Date().toISOString().slice(0,10);
  const readQuota=()=>{try{const q=JSON.parse(localStorage.getItem(QUOTA_KEY)||'null');if(q&&q.d===utcDay()&&Number.isFinite(q.r))return Math.max(0,Math.min(QUOTA_MAX,q.r))}catch(_){}return QUOTA_MAX};
@@ -66,7 +63,34 @@
   else if(input.dataset.qPrev){input.placeholder=input.dataset.qPrev;delete input.dataset.qPrev;}
  }
  renderQuota();
- new MutationObserver(renderQuota).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ const sugBox=document.getElementById('bilal-ai-suggestions');
+ const SUG_POOL=[
+  ['ما تخصص بلال المستهدف؟','What is Bilal’s target field?'],
+  ['ما أبرز مشاريعه؟','What are his main projects?'],
+  ['كيف أتواصل مع بلال؟','How can I contact Bilal?'],
+  ['ما الذي يميّز بلال؟','What makes Bilal stand out?'],
+  ['ما التدريبات والشهادات التي حصل عليها؟','What training and certificates has he earned?'],
+  ['لماذا يريد دراسة هندسة البرمجيات؟','Why does he want to study software engineering?'],
+  ['اكتب لي نبذة قصيرة عن بلال بالإنجليزية','Write me a short introduction to Bilal']
+ ];
+ const sugUsed=new Set();
+ function renderSuggestions(){
+  if(!sugBox)return;
+  const left=SUG_POOL.map((q,i)=>i).filter(i=>!sugUsed.has(i)).slice(0,3);
+  sugBox.replaceChildren();
+  sugBox.hidden=left.length===0||readQuota()<=0;
+  left.forEach(i=>{
+   const b=document.createElement('button');b.type='button';b.className='bilal-ai-suggestion';
+   b.textContent=tr(SUG_POOL[i][0],SUG_POOL[i][1]);b.dataset.i=i;sugBox.append(b);
+  });
+ }
+ sugBox?.addEventListener('click',e=>{
+  const b=e.target.closest('.bilal-ai-suggestion');if(!b||busy)return;
+  const i=Number(b.dataset.i);sugUsed.add(i);
+  input.value=tr(SUG_POOL[i][0],SUG_POOL[i][1]);form.requestSubmit();
+ });
+ renderSuggestions();
+ new MutationObserver(()=>{renderQuota();renderSuggestions()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  function addMessage(text,who){
   const el=document.createElement('div');el.className='bilal-ai-msg '+who;
   const body=document.createElement('div');body.className='bilal-ai-msg-text';body.textContent=text;
@@ -118,7 +142,7 @@
   }else el.textContent=value;
  }
  function startNewChat(){
-  if(busy)return;history=[];input.value='';messages.replaceChildren();
+  if(busy)return;history=[];input.value='';messages.replaceChildren();sugUsed.clear();renderSuggestions();
   const greeting=document.createElement('div');greeting.className='bilal-ai-msg bot';greeting.id='bilal-ai-welcome';
   const greetAr='مرحباً! أنا المساعد الذكي الخاص بملف بلال. اسألني عن تعليمه أو مهاراته أو مشاريعه، وسأجيبك اعتماداً على المعلومات المتاحة في هذه الصفحة.',
    greetEn='Hello! I’m the AI assistant for Bilal’s profile. Ask about his education, skills or projects, and I’ll answer using the information available on this page.';
@@ -208,7 +232,7 @@
     :(error.message||tr('حدث خطأ في الاتصال. حاول مرة أخرى لاحقاً.','A connection error occurred. Please try again later.')));
    history.pop();
   }finally{
-   clearTimeout(timeout);busy=false;send.disabled=false;send.removeAttribute('aria-busy');renderQuota();
+   clearTimeout(timeout);busy=false;send.disabled=false;send.removeAttribute('aria-busy');renderQuota();renderSuggestions();
    messages.scrollTop=messages.scrollHeight;input.focus();
   }
  }

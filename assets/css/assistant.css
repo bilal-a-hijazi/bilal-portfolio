@@ -61,3 +61,4 @@
 #bilal-ai-avatar svg{width:24px;height:24px}
 #bilal-ai-avatar::after{content:"";position:absolute;bottom:0;inset-inline-end:0;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--surface,#171229);box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){#bilal-ai-launcher::before{animation:none}#bilal-ai-launcher .ai-ico{transition:none}}
+#bilal-ai-suggestions[hidden]{display:none}
