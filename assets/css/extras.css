@@ -31,3 +31,17 @@
 @keyframes liveDot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%,100%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 @media(prefers-reduced-motion:reduce){.live-badge-dot{animation:none}}
 @media print{.live-badge{display:none!important}}
+
+/* Scrollytelling journey */
+.journey-list.js-story:after{content:"";position:absolute;inset-block-start:10px;inset-inline-start:7px;width:2px;height:calc(var(--prog,0%) - 10px);max-height:calc(100% - 24px);border-radius:2px;background:linear-gradient(var(--accent),var(--gold));box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent)}
+.journey-list.js-story .journey-item{opacity:.38;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.journey-list.js-story .journey-item.is-on{opacity:1;transform:none}
+.journey-list.js-story .journey-item.is-on .journey-dot{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.journey-list.js-story .journey-item.is-now .journey-card{border-color:var(--c)}
+@media print{.journey-list.js-story .journey-item{opacity:1;transform:none}}
+
+/* Install button */
+.install-btn{margin-inline-start:12px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;transition:border-color .2s,color .2s}
+.install-btn[hidden]{display:none}
+.install-btn:hover{border-color:var(--gold);color:var(--text)}
+@media print{.install-btn{display:none!important}}

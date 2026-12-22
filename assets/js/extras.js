@@ -88,4 +88,44 @@
   const g=h>=5&&h<12?['صباح الخير، أنا','Good morning, I’m']:h>=12&&h<18?['مرحباً، أنا','Good afternoon, I’m']:['مساء الخير، أنا','Good evening, I’m'];
   hello.dataset.ar=g[0];hello.dataset.en=g[1];hello.textContent=tr(g[0],g[1]);
  }
+
+ /* ---------- Scrollytelling journey ---------- */
+ const jl=doc.querySelector('.journey-list');
+ if(jl){
+  const items=[...jl.querySelectorAll('.journey-item')];
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!reduce)jl.classList.add('js-story');
+  let ticking=false;
+  const update=()=>{
+   ticking=false;
+   const r=jl.getBoundingClientRect(),vh=innerHeight,mark=vh*.6;
+   const pr=Math.max(0,Math.min(1,(mark-r.top)/r.height));
+   jl.style.setProperty('--prog',(pr*100).toFixed(1)+'%');
+   items.forEach(it=>{
+    const b=it.getBoundingClientRect();
+    it.classList.toggle('is-on',b.top<mark+40);
+    it.classList.toggle('is-now',b.top<mark&&b.bottom>mark);
+   });
+  };
+  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  update();
+ }
+
+ /* ---------- PWA: service worker + install button ---------- */
+ if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ }
+ const ib=doc.getElementById('installBtn');
+ if(ib){
+  let dp=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});
+  ib.addEventListener('click',async()=>{
+   if(!dp)return;
+   dp.prompt();
+   try{await dp.userChoice}catch(_){}
+   dp=null;ib.hidden=true;
+  });
+  addEventListener('appinstalled',()=>{ib.hidden=true});
+ }
 })();
