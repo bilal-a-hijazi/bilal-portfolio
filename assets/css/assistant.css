@@ -75,3 +75,4 @@
 .bilal-ai-speak{border:1px solid var(--line,rgba(226,214,255,.2));background:var(--bg-soft,rgba(255,255,255,.035));color:var(--text,#f8f5ff);border-radius:8px;padding:4px 8px;font:inherit;font-size:10px;cursor:pointer;margin-inline-start:6px}
 .bilal-ai-speak.on{background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.6)}
 @media(prefers-reduced-motion:reduce){#bilal-ai-mic.on{animation:none}}
+.bilal-ai-msg-header[hidden]{display:none}

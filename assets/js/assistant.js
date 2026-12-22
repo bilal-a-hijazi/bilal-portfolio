@@ -160,16 +160,28 @@
   const lab=()=>{const t=b.classList.contains('on')?tr('إيقاف','Stop'):tr('استمع','Listen');b.textContent='🔊 '+t;b.setAttribute('aria-label',tr('قراءة الإجابة بصوت عالٍ','Read the answer aloud'))};
   lab();
   b.addEventListener('click',()=>{
+   if(b.closest('.bilal-ai-msg')?.classList.contains('is-waiting'))return;
    if(speakingEl===b){stopSpeaking();lab();return}
    stopSpeaking();
    const text=(body.textContent||'').replace(/https?:\/\/\S+/g,' ').replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,' ').replace(/[•*#]/g,' ').trim();
    if(!text)return;
-   const code=speechLang(text),u=new SpeechSynthesisUtterance(text.slice(0,3000));
+   const code=speechLang(text);
    const voices=speechSynthesis.getVoices(),v=voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith(code));
    if(!v&&voices.length&&code==='ar'){showToast(tr('لا يوجد صوت عربي على جهازك.','No Arabic voice is installed on this device.'));return}
-   if(v)u.voice=v;u.lang=v?v.lang:(code==='ar'?'ar-SA':code==='tr'?'tr-TR':'en-US');u.rate=.98;
-   u.onend=u.onerror=()=>{if(speakingEl===b){b.classList.remove('on');speakingEl=null;lab()}};
-   speakingEl=b;b.classList.add('on');lab();speechSynthesis.speak(u);
+   const lang=v?v.lang:(code==='ar'?'ar-SA':code==='tr'?'tr-TR':'en-US');
+   /* split into short chunks: long utterances stall silently in Chrome */
+   const parts=(text.slice(0,3000).match(/[^.!?؟。\n]+[.!?؟。]*/g)||[text]).map(x=>x.trim()).filter(Boolean);
+   const chunks=[];let cur='';
+   for(const part of parts){if((cur+' '+part).length>160&&cur){chunks.push(cur);cur=part}else cur=cur?cur+' '+part:part}
+   if(cur)chunks.push(cur);
+   speakingEl=b;b.classList.add('on');lab();
+   const done=()=>{if(speakingEl===b){b.classList.remove('on');speakingEl=null;lab()}};
+   chunks.forEach((c,i)=>{
+    const u=new SpeechSynthesisUtterance(c);
+    if(v)u.voice=v;u.lang=lang;u.rate=.98;
+    u.onerror=done;if(i===chunks.length-1)u.onend=done;
+    speechSynthesis.speak(u);
+   });
   });
   makeSpeak.last=b;return true;
  }
