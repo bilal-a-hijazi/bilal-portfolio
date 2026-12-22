@@ -45,3 +45,38 @@
 .install-btn[hidden]{display:none}
 .install-btn:hover{border-color:var(--gold);color:var(--text)}
 @media print{.install-btn{display:none!important}}
+
+/* Currently-learning card */
+.now{display:flex;gap:18px;align-items:flex-start;margin:0 0 22px;padding:18px 20px;border-radius:18px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 9%,var(--surface)),var(--surface))}
+.now-tag{flex:none;display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--gold);white-space:nowrap}
+.now-pulse{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:liveDot 2.2s ease-out infinite}
+.now h3{margin:0 0 6px;font-size:18px}.now p{margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+@media(max-width:640px){.now{flex-direction:column;gap:10px}}
+@media(prefers-reduced-motion:reduce){.now-pulse{animation:none}}
+
+/* Contact form */
+.cform{margin-top:22px;padding:clamp(20px,4vw,34px);border-radius:24px;display:grid;gap:14px}
+.cform h3{margin:0;font-size:22px}.cform-sub{margin:0;color:var(--muted);font-size:14px}
+.cform-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.cform-row{grid-template-columns:1fr}}
+.cform-field{display:grid;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.cform-field input,.cform-field textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--bg-soft);color:var(--text);font:inherit;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.cform-field textarea{resize:vertical;min-height:120px}
+.cform-field input:focus,.cform-field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.cform-field input[aria-invalid="true"],.cform-field textarea[aria-invalid="true"]{border-color:#ef4444}
+.cform-hp{position:absolute!important;inset-inline-start:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.cform-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cform-send[disabled]{opacity:.6;cursor:wait}
+.cform-count{margin-inline-start:auto;font-size:11px;color:var(--muted)}
+.cform-status{margin:0;font-size:13px;font-weight:700;flex-basis:100%}
+.cform-status.ok{color:#22c55e}.cform-status.err{color:#ef4444}
+.cform-status a{color:inherit;text-decoration:underline}
+.cform-note{color:var(--muted);font-size:11px}
+@media print{.cform,.now{display:none!important}}
+
+.open-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,#22c55e 45%,var(--line));font-size:12px;font-weight:700;color:var(--text)}
+.open-badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:liveDot 2.2s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.open-badge i{animation:none}}
+
+/* a11y: contrast on active filter chips */
+.filter.active,.filter:hover{background:color-mix(in srgb,var(--accent) 60%,#1b1330);border-color:color-mix(in srgb,var(--accent) 60%,#1b1330);color:#fff}
