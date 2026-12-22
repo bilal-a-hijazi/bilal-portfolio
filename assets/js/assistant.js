@@ -21,12 +21,39 @@
  const linkStyle=document.createElement('style');
  linkStyle.textContent='.bilal-ai-link{display:inline-block;max-width:100%;direction:ltr;unicode-bidi:isolate;word-break:break-all;color:#1d4ed8!important;text-decoration:underline;font-weight:600}:root[data-theme="dark"] .bilal-ai-link{color:#93c5fd!important}';
  document.head.appendChild(linkStyle);
+
+ const EMP_RE=/\*\*([^*\n]+)\*\*|(\d{1,3}(?:[.,]\d+)?\s?%|\d{1,3}\s?\/\s?100|\b(?:19|20)\d{2}\b|\d+\s?(?:ساعة|ساعات|ساعه|hours?)|منحتي\s?AI|Minhati AI|مملكة الحكايات|Kingdom of Stories|IEEE|Paper Airplanes|هندسة البرمجيات|Software Engineering|الذكاء الاصطناعي|Artificial Intelligence|الثانوية العامة|High School|Türkiye Burslari|Cloudflare Workers|GitHub Pages|Gemini|ChatGPT|Claude|CapCut|Google Flow|Minus AI)/gi;
+ function rich(el,chunk){
+  let last=0;
+  for(const m of chunk.matchAll(EMP_RE)){
+   if(m.index>last)el.append(chunk.slice(last,m.index).replace(/\*\*/g,''));
+   const st=document.createElement('strong');st.className='bilal-ai-em';st.textContent=m[1]||m[2];el.append(st);
+   last=m.index+m[0].length;
+  }
+  if(last<chunk.length)el.append(chunk.slice(last).replace(/\*\*/g,''));
+ }
+ /* typewriter: reveal text nodes progressively, like a person typing */
+ function typeIn(body){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),nodes=[];let n;
+  while((n=w.nextNode()))nodes.push([n,n.nodeValue]);
+  const total=nodes.reduce((a,x)=>a+x[1].length,0);
+  if(total<2)return;
+  nodes.forEach(x=>{x[0].nodeValue=''});
+  body.classList.add('is-typing');body.dataset.typing='1';
+  const dur=Math.min(5500,Math.max(900,total*24)),t0=performance.now();let raf=0;
+  const paint=c=>{let left=c;for(const [node,full] of nodes){const k=Math.max(0,Math.min(left,full.length));node.nodeValue=full.slice(0,k);left-=k}};
+  const finish=()=>{cancelAnimationFrame(raf);paint(total);body.classList.remove('is-typing');delete body.dataset.typing;body.removeEventListener('click',finish);messages.scrollTop=messages.scrollHeight};
+  const step=t=>{const c=Math.min(total,Math.round((t-t0)/dur*total));paint(c);messages.scrollTop=messages.scrollHeight;if(c<total)raf=requestAnimationFrame(step);else finish()};
+  body.addEventListener('click',finish);
+  raf=requestAnimationFrame(step);
+ }
  function renderText(el,value){
   el.replaceChildren();
   const text=String(value);let last=0;
   for(const m of text.matchAll(LINK_RE)){
    const raw=m[0].replace(/[.,،؛:!؟)»"'\]]+$/,'');
-   if(m.index>last)el.append(text.slice(last,m.index));
+   if(m.index>last)rich(el,text.slice(last,m.index));
    const isMail=/^[^\s@\/]+@[^\s@\/]+$/.test(raw);
    const a=document.createElement('a');
    a.href=isMail?'mailto:'+raw:(/^https?:/i.test(raw)?raw:'https://'+raw);
@@ -34,7 +61,7 @@
    if(!isMail){a.target='_blank';a.rel='noopener noreferrer';}
    el.append(a);last=m.index+raw.length;
   }
-  if(last<text.length)el.append(text.slice(last));
+  if(last<text.length)rich(el,text.slice(last));
  }
  const open=()=>{renderQuota();panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()};
  const shut=()=>{if(typeof stopSpeaking==='function')stopSpeaking();panel.classList.remove('open');launcher.setAttribute('aria-expanded','false')};
@@ -163,6 +190,7 @@
    if(b.closest('.bilal-ai-msg')?.classList.contains('is-waiting'))return;
    if(speakingEl===b){stopSpeaking();lab();return}
    stopSpeaking();
+   if(body.dataset.typing)body.click();
    const text=(body.textContent||'').replace(/https?:\/\/\S+/g,' ').replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,' ').replace(/[•*#]/g,' ').trim();
    if(!text)return;
    const code=speechLang(text);
@@ -198,6 +226,7 @@
    copy.innerHTML='<svg aria-hidden="true" class="ico"><use href="#i-copy"/></svg> '+(isAr()?'نسخ':'Copy');
    copy.setAttribute('aria-label',isAr()?'نسخ الإجابة كاملة':'Copy the full response');
    copy.addEventListener('click',async()=>{
+    if(body.dataset.typing)body.click();
     const value=body.textContent||'';
     if(!value.trim())return;
     try{
@@ -220,10 +249,10 @@
   }
   messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;
  }
- function setMessageText(el,value,showContact=false){
+ function setMessageText(el,value,showContact=false,animate=false){
   const body=el.querySelector('.bilal-ai-msg-text');
   if(body){
-   renderText(body,value);el.classList.remove('is-waiting');
+   renderText(body,value);el.classList.remove('is-waiting');if(animate)typeIn(body);
    const header=el.querySelector('.bilal-ai-msg-header');if(header)header.hidden=false;
    el.querySelector('#bilal-ai-contact')?.remove();
    if(showContact){
@@ -301,7 +330,7 @@
   const localAnswer=getConversationAnswer(question);
   if(localAnswer){const local=addMessage('', 'bot');setMessageText(local,localAnswer);history.push({role:'assistant',content:localAnswer});busy=false;send.disabled=false;send.removeAttribute('aria-busy');messages.scrollTop=messages.scrollHeight;renderQuota();return;}
   if(readQuota()<=0){const m=addMessage('','bot');setMessageText(m,quotaText.textContent);history.pop();busy=false;renderQuota();return;}
-  const waiting=addMessage(tr('جارٍ الحصول على الإجابة','Getting the answer'),'bot');waiting.classList.add('is-waiting');
+  const waiting=addMessage(tr('جارٍ الحصول على الإجابة','Getting the answer'),'bot');waiting.classList.add('is-waiting');{const wb=waiting.querySelector('.bilal-ai-msg-text');wb.replaceChildren();const d=document.createElement('span');d.className='bilal-ai-dots';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i><i></i>';const l=document.createElement('span');l.className='bilal-ai-typing-label';l.textContent=tr('المساعد يكتب','Assistant is typing');wb.append(l,d)}
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT_MS);
   try{
@@ -318,7 +347,7 @@
    const needsBilal=/\[\[NEED_BILAL\]\]/.test(rawAnswer);
    const answer=rawAnswer.replace(/\s*\[\[NEED_BILAL\]\]\s*/g,'').trim();
    if(!answer)throw new Error(tr('لم تصل إجابة واضحة. حاول مرة أخرى.','No clear answer was returned. Please try again.'));
-   setMessageText(waiting,answer,needsBilal);
+   setMessageText(waiting,answer,needsBilal,true);
    attachTranslate(waiting);
    history.push({role:'assistant',content:answer});
    writeQuota(typeof data.remaining==='number'?Math.max(0,Math.min(QUOTA_MAX,data.remaining)):Math.max(0,readQuota()-1));
