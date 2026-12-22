@@ -1,0 +1,33 @@
+/* Skill map */
+.skillmap{margin:0 0 30px;padding:22px;border-radius:var(--radius,22px);background:linear-gradient(145deg,var(--surface),var(--bg-soft));border:1px solid var(--line)}
+.sm-head h3{margin:0 0 4px;font-size:17px}
+.sm-head p{margin:0 0 18px;color:var(--muted);font-size:13px}
+.sm-body{--sm-stacked:0;position:relative;display:grid;grid-template-columns:minmax(150px,230px) minmax(150px,240px);justify-content:space-between;gap:40px;align-items:center}
+.sm-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.sm-lines path{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.22;transition:opacity .2s,stroke-width .2s,stroke .2s}
+.sm-lines path.on{opacity:.95;stroke-width:2.4;stroke:var(--gold)}
+.sm-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
+.sm-tools{display:grid;grid-template-columns:1fr;gap:8px}
+.sm-node{font:inherit;cursor:pointer;color:var(--text);border:1px solid var(--line);background:var(--surface-2,var(--surface));border-radius:14px;padding:11px 14px;text-align:center;transition:border-color .2s,background .2s,opacity .2s,transform .2s,box-shadow .2s}
+.sm-p{font-weight:800;font-size:14px;padding:15px 16px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.sm-t{font-size:12.5px;font-weight:600;padding:9px 12px}
+.sm-node:hover,.sm-node:focus-visible{border-color:var(--accent)}
+.sm-node:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.skillmap.has-active .sm-node:not(.on){opacity:.35}
+.sm-node.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface));box-shadow:0 6px 22px color-mix(in srgb,var(--gold) 18%,transparent)}
+@media(max-width:760px){
+ .sm-body{--sm-stacked:1;grid-template-columns:1fr;gap:18px;justify-content:stretch}
+ .sm-projects{flex-direction:row;flex-wrap:wrap}
+ .sm-projects .sm-node{flex:1 1 140px}
+ .sm-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.sm-node,.sm-lines path{transition:none}}
+@media print{.skillmap{display:none}}
+/* Live badge */
+.live-badge{display:inline-flex;align-items:center;gap:7px;margin-inline-start:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;text-decoration:none;transition:border-color .2s}
+.live-badge[hidden]{display:none}
+.live-badge:hover{border-color:var(--accent);color:var(--text)}
+.live-badge-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:liveDot 2.2s ease-out infinite}
+@keyframes liveDot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%,100%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+@media(prefers-reduced-motion:reduce){.live-badge-dot{animation:none}}
+@media print{.live-badge{display:none!important}}

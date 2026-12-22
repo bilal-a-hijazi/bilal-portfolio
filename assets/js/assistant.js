@@ -37,7 +37,7 @@
   if(last<text.length)el.append(text.slice(last));
  }
  const open=()=>{renderQuota();panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()};
- const shut=()=>{panel.classList.remove('open');launcher.setAttribute('aria-expanded','false')};
+ const shut=()=>{if(typeof stopSpeaking==='function')stopSpeaking();panel.classList.remove('open');launcher.setAttribute('aria-expanded','false')};
  launcher.addEventListener('click',()=>panel.classList.contains('open')?shut():open());
  window.BilalAssistant={open:()=>{if(!panel.classList.contains('open'))open()},ask:q=>{if(!panel.classList.contains('open'))open();if(busy)return;input.value=String(q||'').slice(0,1000);form.requestSubmit()}};
  close?.addEventListener('click',shut);
@@ -120,6 +120,59 @@
   });
   header.insertBefore(sel,header.lastElementChild);
  }
+
+ /* ---------- Voice: speech-to-text input and read-aloud ---------- */
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+ let rec=null,listening=false,speakingEl=null;
+ const MIC_SVG='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+ if(SR){
+  const mic=document.createElement('button');mic.type='button';mic.id='bilal-ai-mic';mic.innerHTML=MIC_SVG;
+  const micLabel=()=>{const t=tr('تكلّم بدل الكتابة','Speak instead of typing');mic.setAttribute('aria-label',t);mic.title=t};
+  micLabel();send.before(mic);
+  mic.addEventListener('click',()=>{
+   if(listening){try{rec&&rec.stop()}catch(_){}return}
+   if(busy||readQuota()<=0)return;
+   try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}
+   rec=new SR();rec.lang=isAr()?'ar-SA':'en-US';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+   let gotFinal=false;
+   rec.onstart=()=>{listening=true;mic.classList.add('on');input.placeholder=tr('أسمعك… تكلّم الآن','Listening… speak now')};
+   rec.onresult=e=>{let t='';for(const r of e.results){t+=r[0].transcript;if(r.isFinal)gotFinal=true}input.value=t.slice(0,1000)};
+   rec.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed')showToast(tr('اسمح باستخدام المايك من إعدادات المتصفح.','Allow microphone access in your browser settings.'));
+    else if(e.error==='no-speech')showToast(tr('ما سمعت شيئاً، حاول مجدداً.','Did not hear anything, please try again.'));
+    else if(e.error==='network')showToast(tr('تعذر التعرف على الصوت الآن.','Speech recognition is unavailable right now.'));
+   };
+   rec.onend=()=>{listening=false;mic.classList.remove('on');input.placeholder=tr('اكتب سؤالك هنا...','Type your question here...');renderQuota();if(gotFinal&&input.value.trim()&&!busy)form.requestSubmit()};
+   try{rec.start()}catch(_){listening=false}
+  });
+  new MutationObserver(micLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }
+ function speechLang(text){
+  if(/[\u0600-\u06FF]/.test(text))return 'ar';
+  if(/[ğĞşŞıİ]/.test(text))return 'tr';
+  return isAr()?'en':'en';
+ }
+ function stopSpeaking(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}if(speakingEl){speakingEl.classList.remove('on');speakingEl=null}}
+ function makeSpeak(body){
+  if(!canSpeak){makeSpeak.last=null;return false}
+  const b=document.createElement('button');b.type='button';b.className='bilal-ai-speak';
+  const lab=()=>{const t=b.classList.contains('on')?tr('إيقاف','Stop'):tr('استمع','Listen');b.textContent='🔊 '+t;b.setAttribute('aria-label',tr('قراءة الإجابة بصوت عالٍ','Read the answer aloud'))};
+  lab();
+  b.addEventListener('click',()=>{
+   if(speakingEl===b){stopSpeaking();lab();return}
+   stopSpeaking();
+   const text=(body.textContent||'').replace(/https?:\/\/\S+/g,' ').replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,' ').replace(/[•*#]/g,' ').trim();
+   if(!text)return;
+   const code=speechLang(text),u=new SpeechSynthesisUtterance(text.slice(0,3000));
+   const voices=speechSynthesis.getVoices(),v=voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith(code));
+   if(!v&&voices.length&&code==='ar'){showToast(tr('لا يوجد صوت عربي على جهازك.','No Arabic voice is installed on this device.'));return}
+   if(v)u.voice=v;u.lang=v?v.lang:(code==='ar'?'ar-SA':code==='tr'?'tr-TR':'en-US');u.rate=.98;
+   u.onend=u.onerror=()=>{if(speakingEl===b){b.classList.remove('on');speakingEl=null;lab()}};
+   speakingEl=b;b.classList.add('on');lab();speechSynthesis.speak(u);
+  });
+  makeSpeak.last=b;return true;
+ }
  renderSuggestions();
  new MutationObserver(()=>{renderQuota();renderSuggestions();renderBio()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  function addMessage(text,who){
@@ -149,7 +202,7 @@
      showToast(isAr()?'تم نسخ الإجابة كاملة':'Full response copied');
     }catch(_){showToast(isAr()?'تعذر النسخ. افتح الموقع عبر HTTPS وحاول مجدداً.':'Copy failed. Open the site over HTTPS and try again.');}
    });
-   header.append(label,copy);header.hidden=true;el.append(header,body);
+   header.append(label,...(makeSpeak(body)?[makeSpeak.last]:[]),copy);header.hidden=true;el.append(header,body);
   }else{
    el.appendChild(body);
   }
@@ -173,7 +226,7 @@
   }else el.textContent=value;
  }
  function startNewChat(){
-  if(busy)return;history=[];input.value='';messages.replaceChildren();sugUsed.clear();renderSuggestions();
+  if(busy)return;stopSpeaking();history=[];input.value='';messages.replaceChildren();sugUsed.clear();renderSuggestions();
   const greeting=document.createElement('div');greeting.className='bilal-ai-msg bot';greeting.id='bilal-ai-welcome';
   const greetAr='مرحباً! أنا المساعد الذكي الخاص بملف بلال. اسألني عن تعليمه أو مهاراته أو مشاريعه، وسأجيبك اعتماداً على المعلومات المتاحة في هذه الصفحة.',
    greetEn='Hello! I’m the AI assistant for Bilal’s profile. Ask about his education, skills or projects, and I’ll answer using the information available on this page.';
