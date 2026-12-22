@@ -1,6 +1,6 @@
 /* Offline support: network-first for pages/CSS/JS, cache-first for images and CV files.
    The AI assistant (workers.dev) and GitHub API are never cached. */
-const VERSION = 'v20261222c';
+const VERSION = 'v20261222d';
 const CORE = ['./', 'index.html', 'assets/favicon.svg', 'assets/icons/icon-192.png'];
 
 self.addEventListener('install', e => {
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, { cache: 'no-cache' }).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
