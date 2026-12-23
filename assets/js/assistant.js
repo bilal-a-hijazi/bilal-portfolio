@@ -93,18 +93,28 @@
  renderQuota();
  const sugBox=document.getElementById('bilal-ai-suggestions');
  const SUG_POOL=[
-  ['ما تخصص بلال المستهدف؟','What is Bilal’s target field?'],
-  ['ما أبرز مشاريعه؟','What are his main projects?'],
-  ['كيف أتواصل مع بلال؟','How can I contact Bilal?'],
-  ['ما الذي يميّز بلال؟','What makes Bilal stand out?'],
-  ['ما التدريبات والشهادات التي حصل عليها؟','What training and certificates has he earned?'],
-  ['لماذا يريد دراسة هندسة البرمجيات؟','Why does he want to study software engineering?'],
-  ['اكتب لي نبذة قصيرة عن بلال بالإنجليزية','Write me a short introduction to Bilal']
+  ['ما تخصص بلال المستهدف؟','What is Bilal’s target field?',['تخصص','هندسة','major','field','software','engineering']],
+  ['ما أبرز مشاريعه؟','What are his main projects?',['مشروع','مشاريع','project','built']],
+  ['كيف أتواصل مع بلال؟','How can I contact Bilal?',['تواصل','بريد','contact','email','linkedin']],
+  ['ما الذي يميّز بلال؟','What makes Bilal stand out?',['يميز','قوة','stand','strength']],
+  ['ما التدريبات والشهادات التي حصل عليها؟','What training and certificates has he earned?',['شهادة','شهادات','تدريب','دورة','certificate','training','course','ieee','linkedin','psd']],
+  ['لماذا يريد دراسة هندسة البرمجيات؟','Why does he want to study software engineering?',['لماذا','دافع','هدف','why','goal','motivation']],
+  ['اكتب لي نبذة قصيرة عن بلال بالإنجليزية','Write me a short introduction to Bilal',['نبذة','تعريف','intro','about','who']],
+  ['ماذا تعلّم من مشروع «منحتي AI»؟','What did he learn from the “Minhati AI” project?',['منحتي','minhati','منح','scholarship']],
+  ['ما قصة مشروع «مملكة الحكايات»؟','What is the “Kingdom of Stories” project?',['مملكة','حكايات','kingdom','stories','فيديو','video','شخصيات']],
+  ['ما الأدوات التي يستخدمها؟','Which tools does he use?',['أدوات','chatgpt','gemini','claude','cloudflare','tools','capcut']],
+  ['ما معدله في الثانوية العامة؟','What was his high school average?',['ثانوية','معدل','school','average','تعليم','education','85']],
+  ['ما أهدافه المستقبلية؟','What are his future goals?',['هدف','أهداف','مستقبل','منحة','goal','future','scholarship']],
+  ['ما اللغات التي يتقنها؟','Which languages does he speak?',['لغة','لغات','انجليزي','إنجليزي','english','language','arabic']],
+  ['ماذا يعمل على تعلّمه الآن؟','What is he learning right now?',['الآن','يتعلم','learning','now','تطوير']]
  ];
  const sugUsed=new Set();
+ let sugCtx='';
  function renderSuggestions(){
   if(!sugBox)return;
-  const left=SUG_POOL.map((q,i)=>i).filter(i=>!sugUsed.has(i)).slice(0,3);
+  const ctx=sugCtx.toLowerCase();
+  const score=i=>SUG_POOL[i][2].reduce((n,k)=>n+(ctx.includes(k.toLowerCase())?1:0),0);
+  const left=SUG_POOL.map((q,i)=>i).filter(i=>!sugUsed.has(i)).map(i=>[i,ctx?score(i):0]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,3).map(x=>x[0]);
   sugBox.replaceChildren();
   sugBox.hidden=left.length===0||readQuota()<=0;
   left.forEach(i=>{
@@ -116,6 +126,23 @@
   const b=e.target.closest('.bilal-ai-suggestion');if(!b||busy)return;
   const i=Number(b.dataset.i);sugUsed.add(i);
   input.value=tr(SUG_POOL[i][0],SUG_POOL[i][1]);form.requestSubmit();
+ });
+ /* Save the chat as a text file */
+ const saveBtn=document.getElementById('bilal-ai-save');
+ const labelSave=()=>{if(saveBtn){const t=tr('حفظ المحادثة','Save chat');saveBtn.setAttribute('aria-label',t);saveBtn.title=t}};
+ labelSave();
+ new MutationObserver(labelSave).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ saveBtn?.addEventListener('click',()=>{
+  const turns=history.filter(h=>h&&h.content);
+  if(!turns.length){showToast(tr('لا توجد محادثة لحفظها بعد.','There is no conversation to save yet.'));return}
+  const d=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const lines=[tr('محادثة مع المساعد الذكي لبلال أيمن حجازي','Conversation with Bilal Ayman Hijazi’s AI assistant'),stamp,'https://bilal-a-hijazi.github.io/bilal-portfolio/','',''];
+  turns.forEach(h=>{lines.push((h.role==='user'?tr('أنت: ','You: '):tr('المساعد: ','Assistant: '))+String(h.content).trim(),'')});
+  lines.push(tr('ملاحظة: قد يخطئ الذكاء الاصطناعي، فتحقق من المعلومات المهمة.','Note: AI can make mistakes, so please verify important information.'));
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bilal-assistant-chat-'+stamp+'.txt';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  showToast(tr('تم حفظ المحادثة.','Chat saved.'));
  });
  const BIO={
   ar:'بلال أيمن حجازي، خريج الثانوية العامة (الفرع العلمي، 2024) من قطاع غزة، بمعدل 85.1% ودرجة 93/100 في تكنولوجيا المعلومات. طوّر بمساعدة أدوات الذكاء الاصطناعي منصة «منحتي AI» وموقعه الشخصي ثنائي اللغة، وأنتج فيديو «مملكة الحكايات». يتقدم لمنح دراسية لدراسة بكالوريوس هندسة البرمجيات.\nللتواصل: bilal.ayman.hijazi@gmail.com\nhttps://www.linkedin.com/in/bilal-a-hijazi',
@@ -267,7 +294,7 @@
   }else el.textContent=value;
  }
  function startNewChat(){
-  if(busy)return;stopSpeaking();history=[];input.value='';messages.replaceChildren();sugUsed.clear();renderSuggestions();
+  if(busy)return;stopSpeaking();history=[];sugCtx='';input.value='';messages.replaceChildren();sugUsed.clear();renderSuggestions();
   const greeting=document.createElement('div');greeting.className='bilal-ai-msg bot';greeting.id='bilal-ai-welcome';
   const greetAr='مرحباً! أنا المساعد الذكي الخاص بملف بلال. اسألني عن تعليمه أو مهاراته أو مشاريعه، وسأجيبك اعتماداً على المعلومات المتاحة في هذه الصفحة.',
    greetEn='Hello! I’m the AI assistant for Bilal’s profile. Ask about his education, skills or projects, and I’ll answer using the information available on this page.';
@@ -349,7 +376,7 @@
    if(!answer)throw new Error(tr('لم تصل إجابة واضحة. حاول مرة أخرى.','No clear answer was returned. Please try again.'));
    setMessageText(waiting,answer,needsBilal,true);
    attachTranslate(waiting);
-   history.push({role:'assistant',content:answer});
+   history.push({role:'assistant',content:answer});sugCtx=question+' '+answer;SUG_POOL.forEach((q,i)=>{if(q[0]===question||q[1]===question)sugUsed.add(i)});
    writeQuota(typeof data.remaining==='number'?Math.max(0,Math.min(QUOTA_MAX,data.remaining)):Math.max(0,readQuota()-1));
    if(history.length>MAX_HISTORY_MESSAGES)history=history.slice(-MAX_HISTORY_MESSAGES);
   }catch(error){

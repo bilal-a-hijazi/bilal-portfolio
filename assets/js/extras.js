@@ -187,4 +187,9 @@
   apply2();
   new MutationObserver(apply2).observe(root,{attributes:true,attributeFilter:['lang','data-theme']});
  }
+
+ /* ---------- Open the assistant from a link (?assistant=1) ---------- */
+ if(new URLSearchParams(location.search).get('assistant')==='1'){
+  addEventListener('load',()=>setTimeout(()=>{try{window.BilalAssistant&&window.BilalAssistant.open()}catch(_){}},400));
+ }
 })();

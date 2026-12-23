@@ -3,14 +3,53 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>الصفحة غير موجودة | 404</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+<meta name="robots" content="noindex"/>
+<meta content="#0b0915" name="theme-color"/>
+<title>الصفحة غير موجودة | Page not found</title>
+<link rel="icon" href="/bilal-portfolio/assets/favicon.svg" type="image/svg+xml"/>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0915;color:#f8f5ff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;text-align:center;padding:24px}
-h1{font-size:clamp(64px,18vw,140px);margin:0;background:linear-gradient(110deg,#f5c66d,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{color:#b7aed0;margin:8px 0 24px}
-a{display:inline-block;padding:12px 22px;border-radius:14px;background:#f5c66d;color:#1b1330;font-weight:700;text-decoration:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#f8f5ff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;text-align:center;background:radial-gradient(900px 500px at 50% -10%,rgba(139,92,246,.28),transparent 60%),radial-gradient(700px 400px at 90% 110%,rgba(245,198,109,.14),transparent 60%),#0b0915}
+main{max-width:560px;width:100%}
+.code{font-size:clamp(84px,24vw,170px);font-weight:900;line-height:1;margin:0;background:linear-gradient(110deg,#f5c66d,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
+h1{font-size:clamp(22px,4.5vw,30px);margin:10px 0 8px}
+p{color:#b7aed0;margin:0 0 26px;line-height:1.9;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+a.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:14px;transition:transform .2s,box-shadow .2s}
+a.btn:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#f9d98f,#f5c66d);color:#1b1330}
+.ghost{border:1px solid rgba(226,214,255,.2);color:#f8f5ff;background:rgba(255,255,255,.04)}
+.links{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:13px}
+.links a{color:#b7aed0;text-decoration:none;border-bottom:1px dashed rgba(183,174,208,.5)}
+.links a:hover{color:#fff}
+.en{display:none}
+html[lang="en"] .ar{display:none}html[lang="en"] .en{display:initial}
+html[lang="en"] .row{direction:ltr}
 </style>
 </head>
-<body><main><h1>404</h1><p>الصفحة اللي بتدور عليها مش موجودة · Page not found</p><a href="./">العودة للرئيسية · Back home</a></main></body>
+<body>
+<main>
+<div class="code" aria-hidden="true">404</div>
+<h1><span class="ar">هذه الصفحة غير موجودة</span><span class="en">This page doesn’t exist</span></h1>
+<p><span class="ar">ربما الرابط غير صحيح أو تم نقل الصفحة. يمكنك العودة إلى الرئيسية أو سؤال المساعد الذكي عن بلال.</span><span class="en">The link may be wrong or the page may have moved. You can head back home or ask the AI assistant about Bilal.</span></p>
+<div class="row">
+<a class="btn primary" href="/bilal-portfolio/"><span class="ar">العودة للرئيسية</span><span class="en">Back home</span></a>
+<a class="btn ghost" href="/bilal-portfolio/?assistant=1"><span class="ar">اسأل المساعد الذكي</span><span class="en">Ask the AI assistant</span></a>
+</div>
+<nav class="links" aria-label="Quick links">
+<a href="/bilal-portfolio/#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a>
+<a href="/bilal-portfolio/#certificates"><span class="ar">الشهادات</span><span class="en">Certificates</span></a>
+<a href="/bilal-portfolio/#cv"><span class="ar">السيرة الذاتية</span><span class="en">Resume</span></a>
+<a href="/bilal-portfolio/#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
+</nav>
+</main>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search).get('lang'),saved=null;
+ try{saved=localStorage.getItem('bilal-portfolio-lang')}catch(e){}
+ var l=q||saved||'ar';
+ if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
+})();
+</script>
+</body>
 </html>
