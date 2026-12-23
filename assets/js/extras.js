@@ -146,4 +146,45 @@
    ov.addEventListener('click',close);doc.addEventListener('keydown',key,true);
   });
  });
+
+ /* ---------- Language for accessibility attributes (aria-label, title, alt) ---------- */
+ {
+  const A=[
+   ['#navLinks','aria-label','التنقل الرئيسي','Main navigation'],
+   ['#themeBtn','aria-label','تغيير المظهر','Toggle theme'],
+   ['#menuBtn','aria-label','فتح القائمة','Open menu'],
+   ['.portrait-frame img','alt','الصورة الشخصية لبلال أيمن حجازي','Portrait of Bilal Ayman Hijazi'],
+   ['#projectFilters','aria-label','تصفية المشاريع','Filter projects'],
+   ['#skillFilters','aria-label','تصفية المهارات','Filter skills'],
+   ['#topBtn','aria-label','العودة للأعلى','Back to top'],
+   ['#bilal-ai-launcher','aria-label','افتح المساعد الذكي لبلال','Open Bilal’s AI assistant'],
+   ['#bilal-ai-launcher','title','اسأل المساعد الذكي عن بلال','Ask the AI assistant about Bilal'],
+   ['#bilal-ai-new','aria-label','محادثة جديدة','New chat'],
+   ['#bilal-ai-send','aria-label','إرسال','Send'],
+   ['#quickCardClose','aria-label','إغلاق','Close'],
+   ['img[src*="certificate-linkedin"]','alt','شهادة بناء العلامة الشخصية والتطوير المهني عبر LinkedIn للمتدرب Bilal A. Hijazi، ديسمبر 2026','LinkedIn Personal Branding & Career Development training certificate awarded to Bilal A. Hijazi, December 2026'],
+   ['img[src*="certificate-ieee"]','alt','شهادة حضور من فرع IEEE الطلابي، أكتوبر 2026','IEEE Student Branch certificate of attendance, October 2026'],
+   ['img[src*="certificate-website-design"]','alt','شهادة دورة تصميم المواقع الإلكترونية من مركز البرامج النسائية – رفح، 2021','Website Design training certificate from Women’s Programmes Center – Rafah, 2021']
+  ];
+  const lbl=el=>{ // generic: any [aria-label] that is a bilingual "AR / EN" string
+   const v=el.getAttribute('aria-label')||'';const m=v.split(' / ');if(m.length===2)el.setAttribute('aria-label',ar()?m[0]:m[1]);
+  };
+  const apply=()=>{
+   A.forEach(([sel,at,a,e])=>doc.querySelectorAll(sel).forEach(el=>el.setAttribute(at,ar()?a:e)));
+   const tb=doc.getElementById('themeBtn');
+   if(tb)tb.title=root.dataset.theme==='dark'?tr('التبديل إلى الوضع الفاتح','Switch to light mode'):tr('التبديل إلى الوضع الداكن','Switch to dark mode');
+   doc.querySelectorAll('a[aria-label*=" / "]').forEach(lbl);
+   const prev=doc.querySelector('[aria-label="معاينة الموقع الشخصي حسب اللغة"],[aria-label="Personal website preview by language"]');
+   if(prev)prev.setAttribute('aria-label',tr('معاينة الموقع الشخصي حسب اللغة','Personal website preview by language'));
+   const tools=doc.querySelector('.tools-strip');if(tools)tools.setAttribute('aria-label',tr('الأدوات','Tools'));
+  };
+  const origMinhati=doc.querySelector('a[aria-label*="Open Minhati"]');
+  if(origMinhati)origMinhati.dataset.lbl=origMinhati.getAttribute('aria-label');
+  const apply2=()=>{
+   apply();
+   if(origMinhati&&origMinhati.dataset.lbl){const m=origMinhati.dataset.lbl.split(' / ');origMinhati.setAttribute('aria-label',ar()?m[0]:m[1])}
+  };
+  apply2();
+  new MutationObserver(apply2).observe(root,{attributes:true,attributeFilter:['lang','data-theme']});
+ }
 })();

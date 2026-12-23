@@ -90,3 +90,7 @@ html[lang="en"] .cert-link:after{content:"Enlarge"}
 .t-now .journey-card{border-color:color-mix(in srgb,var(--teal) 45%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 8%,var(--surface)),var(--bg-soft))}
 .t-now .journey-dot{animation:liveDot 2.2s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.t-now .journey-dot{animation:none}}
+
+/* Contact links: keep emails/URLs on one line */
+.contact-link b[dir="ltr"]{white-space:nowrap;font-size:13px;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+.contact-link>div{min-width:0}
