@@ -46,24 +46,7 @@
 }
 .portrait-frame img{border-radius:inherit}
 
-/* A quiet geometric thread motif under the hero; no extra markup required. */
-.hero:after{
-  content:"";
-  position:absolute;
-  bottom:18px;
-  inset-inline-start:50%;
-  width:164px;
-  height:9px;
-  transform:translateX(-50%);
-  opacity:.62;
-  pointer-events:none;
-  background:
-    linear-gradient(135deg,transparent 38%,var(--tatreez-thread) 39% 47%,transparent 48%) 0 0/18px 9px repeat-x,
-    linear-gradient(45deg,transparent 38%,var(--tatreez-thread) 39% 47%,transparent 48%) 9px 0/18px 9px repeat-x;
-}
-html[dir="rtl"] .hero:after{transform:translateX(50%)}
 @media(max-width:680px){
-  .hero:after{bottom:8px}
   .portrait-frame:before{inset:-6px}
 }
 

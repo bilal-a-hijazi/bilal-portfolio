@@ -139,7 +139,7 @@
     if(new URLSearchParams(location.search).get('nocount')==='1')localStorage.setItem('bilal_nocount','1');
     skip=localStorage.getItem('bilal_nocount')==='1';counted=localStorage.getItem(FLAG)==='1';
    }catch(_){}
-   let last=null;const show=n=>{if(typeof n!=='number'||!isFinite(n))return;last=n;vn.textContent=n.toLocaleString(ar()?'ar-EG':'en-US');vc.hidden=false};
+   let last=null;const show=n=>{if(typeof n!=='number'||!isFinite(n))return;last=n;vn.textContent=n.toLocaleString(ar()?'ar-EG':'en-US')};
    const get=()=>fetch(URL_+'/count').then(r=>r.json()).then(j=>show(j.count));
    const op=(skip||counted)?get():fetch(URL_+'/hit',{method:'POST'}).then(r=>r.json()).then(j=>{show(j.count);try{localStorage.setItem(FLAG,'1')}catch(_){}});
    op.catch(()=>{});

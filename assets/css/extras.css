@@ -61,6 +61,8 @@
 /* a11y: contrast on active filter chips */
 .filter.active,.filter:hover{background:color-mix(in srgb,var(--accent) 60%,#1b1330);border-color:color-mix(in srgb,var(--accent) 60%,#1b1330);color:#fff}
 
-.visit-count{display:inline-flex;align-items:center;gap:5px;margin-inline-start:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}
-.visit-count[hidden]{display:none}.visit-count b{color:var(--text);font-variant-numeric:tabular-nums}
+
+.visit-count{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;width:fit-content}
+.visit-count b{color:var(--text);font-variant-numeric:tabular-nums}
+.hero:after{content:none!important;display:none!important}
 @media print{.visit-count{display:none!important}}
