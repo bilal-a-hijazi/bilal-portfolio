@@ -130,20 +130,20 @@
  }
 
 
- /* ---------- Visitor counter ---------- */
- {
-  const URL_='https://bilal-visit-counter.bilalhijaze2.workers.dev',FLAG='bilal_counted',vc=doc.getElementById('visitCount'),vn=doc.getElementById('visitNum');
-  if(vc&&vn){
-   let skip=false,counted=false;
-   try{
-    if(new URLSearchParams(location.search).get('nocount')==='1')localStorage.setItem('bilal_nocount','1');
-    skip=localStorage.getItem('bilal_nocount')==='1';counted=localStorage.getItem(FLAG)==='1';
-   }catch(_){}
-   let last=null;const show=n=>{if(typeof n!=='number'||!isFinite(n))return;last=n;vn.textContent=n.toLocaleString(ar()?'ar-EG':'en-US')};
-   const get=()=>fetch(URL_+'/count').then(r=>r.json()).then(j=>show(j.count));
-   const op=(skip||counted)?get():fetch(URL_+'/hit',{method:'POST'}).then(r=>r.json()).then(j=>{show(j.count);try{localStorage.setItem(FLAG,'1')}catch(_){}});
-   op.catch(()=>{});
-   new MutationObserver(()=>{if(last!==null)show(last)}).observe(root,{attributes:true,attributeFilter:['lang']});
-  }
- }
+
+ /* ---------- Certificate lightbox ---------- */
+ doc.querySelectorAll('.cert-link').forEach(a=>{
+  a.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
+   e.preventDefault();
+   const img=a.querySelector('img'),ov=doc.createElement('div');
+   ov.className='cert-lb';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+   const big=doc.createElement('img');big.src=a.getAttribute('href');big.alt=img?img.alt:'';
+   const x=doc.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',tr('إغلاق','Close'));
+   ov.append(big,x);doc.body.append(ov);doc.body.style.overflow='hidden';x.focus();
+   const close=()=>{ov.remove();doc.body.style.overflow='';doc.removeEventListener('keydown',key,true);a.focus()};
+   const key=ev=>{if(ev.key==='Escape'){ev.stopPropagation();close()}};
+   ov.addEventListener('click',close);doc.addEventListener('keydown',key,true);
+  });
+ });
 })();
