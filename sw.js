@@ -1,6 +1,6 @@
 /* Offline support: network-first for pages/CSS/JS, cache-first for images and CV files.
    The AI assistant (workers.dev) and GitHub API are never cached. */
-const VERSION = 'v20261222e';
+const VERSION = 'v20261222f';
 const CORE = ['./', 'index.html', 'assets/favicon.svg', 'assets/icons/icon-192.png'];
 
 self.addEventListener('install', e => {

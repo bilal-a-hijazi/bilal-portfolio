@@ -129,44 +129,21 @@
   addEventListener('appinstalled',()=>{ib.hidden=true});
  }
 
- /* ---------- Contact form ---------- */
- const cf=doc.getElementById('contactForm');
- if(cf){
-  const TO='bilal.ayman.hijazi@gmail.com',KEYT='bilal_cf_last',GAP=60000;
-  const st=doc.getElementById('cformStatus'),btn=cf.querySelector('.cform-send'),cnt=cf.querySelector('.cform-count');
-  const ph=()=>{
-   cf.querySelector('[name=name]').placeholder=tr('اسمك','Your name');
-   cf.querySelector('[name=email]').placeholder='name@example.com';
-   cf.querySelector('[name=message]').placeholder=tr('كيف أستطيع مساعدتك؟','How can I help?');
-  };
-  ph();new MutationObserver(ph).observe(root,{attributes:true,attributeFilter:['lang']});
-  const msg=cf.querySelector('[name=message]');
-  const upd=()=>{cnt.textContent=msg.value.length+' / 2000'};msg.addEventListener('input',upd);upd();
-  const say=(t,cls)=>{st.className='cform-status'+(cls?' '+cls:'');st.textContent=t};
-  const bad=(el,on)=>el.setAttribute('aria-invalid',on?'true':'false');
-  cf.addEventListener('submit',async e=>{
-   e.preventDefault();
-   const f=new FormData(cf);
-   if(f.get('website'))return; /* honeypot */
-   const name=String(f.get('name')||'').trim(),email=String(f.get('email')||'').trim(),message=String(f.get('message')||'').trim();
-   const okN=name.length>=2,okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),okM=message.length>=10;
-   bad(cf.name,!okN);bad(cf.email,!okE);bad(cf.message,!okM);
-   if(!okN||!okE||!okM){say(tr('يرجى تعبئة الاسم وبريد صحيح ورسالة لا تقل عن 10 أحرف.','Please enter your name, a valid email and a message of at least 10 characters.'),'err');(!okN?cf.name:!okE?cf.email:cf.message).focus();return}
-   let last=0;try{last=+localStorage.getItem(KEYT)||0}catch(_){}
-   if(Date.now()-last<GAP){say(tr('أرسلت رسالة قبل قليل، انتظر دقيقة ثم حاول مجدداً.','You just sent a message. Please wait a minute and try again.'),'err');return}
-   btn.disabled=true;say(tr('جارٍ الإرسال…','Sending…'));
+
+ /* ---------- Visitor counter ---------- */
+ {
+  const URL_='https://bilal-visit-counter.bilalhijaze2.workers.dev',FLAG='bilal_counted',vc=doc.getElementById('visitCount'),vn=doc.getElementById('visitNum');
+  if(vc&&vn){
+   let skip=false,counted=false;
    try{
-    const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-     body:JSON.stringify({name,email,message,_subject:'رسالة جديدة من موقعك الشخصي — '+name,_template:'table',_captcha:'false'})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==='false')throw new Error('send');
-    try{localStorage.setItem(KEYT,String(Date.now()))}catch(_){}
-    cf.reset();upd();say(tr('وصلتني رسالتك، شكراً لك! سأردّ عليك قريباً.','Message sent, thank you! I’ll reply soon.'),'ok');
-   }catch(_){
-    st.className='cform-status err';st.textContent='';
-    const a=doc.createElement('a');a.href='mailto:'+TO+'?subject='+encodeURIComponent(tr('رسالة من الموقع','Message from your website'))+'&body='+encodeURIComponent(message+'\n\n— '+name);a.textContent=tr('أرسلها عبر بريدك مباشرة','send it from your email app');
-    st.append(tr('تعذر الإرسال الآن. يمكنك أن ','Could not send right now. You can '),a,'.');
-   }finally{btn.disabled=false}
-  });
+    if(new URLSearchParams(location.search).get('nocount')==='1')localStorage.setItem('bilal_nocount','1');
+    skip=localStorage.getItem('bilal_nocount')==='1';counted=localStorage.getItem(FLAG)==='1';
+   }catch(_){}
+   let last=null;const show=n=>{if(typeof n!=='number'||!isFinite(n))return;last=n;vn.textContent=n.toLocaleString(ar()?'ar-EG':'en-US');vc.hidden=false};
+   const get=()=>fetch(URL_+'/count').then(r=>r.json()).then(j=>show(j.count));
+   const op=(skip||counted)?get():fetch(URL_+'/hit',{method:'POST'}).then(r=>r.json()).then(j=>{show(j.count);try{localStorage.setItem(FLAG,'1')}catch(_){}});
+   op.catch(()=>{});
+   new MutationObserver(()=>{if(last!==null)show(last)}).observe(root,{attributes:true,attributeFilter:['lang']});
+  }
  }
 })();

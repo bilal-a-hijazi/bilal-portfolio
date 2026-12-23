@@ -61,7 +61,7 @@
 <link href="assets/css/tatreez-accent.css?v=20261216" rel="stylesheet"/>
 <link href="assets/css/premium.css?v=20261220" rel="stylesheet"/>
 <link href="assets/css/wow.css?v=20261221c" rel="stylesheet"/>
-<link href="assets/css/extras.css?v=20261222c" rel="stylesheet"/>
+<link href="assets/css/extras.css?v=20261222d" rel="stylesheet"/>
 </head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute" width="0" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -323,21 +323,9 @@
 <button class="contact-link" id="shareSite" type="button"><span class="contact-ico"><svg aria-hidden="true" class="ico"><use href="#i-external"/></svg></span><div><small data-ar="شارك الموقع" data-en="SHARE">شارك الموقع</small><b data-ar="أرسل الرابط لصديق" data-en="Send this site to a friend">أرسل الرابط لصديق</b></div><span class="contact-go"><svg aria-hidden="true" class="ico"><use href="#i-external"/></svg></span></button>
 <div class="contact-link"><span class="contact-ico"><svg aria-hidden="true" class="ico"><use href="#i-pin"/></svg></span><div><small data-ar="الموقع" data-en="LOCATION">الموقع</small><b data-ar="قطاع غزة، فلسطين" data-en="Gaza Strip, Palestine">قطاع غزة، فلسطين</b></div></div>
 </div></div>
-<form class="surface cform reveal" id="contactForm" novalidate>
-<h3 data-ar="أو اكتب لي رسالة مباشرة" data-en="Or send me a message directly">أو اكتب لي رسالة مباشرة</h3>
-<p class="cform-sub" data-ar="تصلني رسالتك على بريدي، وسأردّ عليك بأقرب وقت." data-en="Your message reaches my inbox and I’ll reply as soon as I can.">تصلني رسالتك على بريدي، وسأردّ عليك بأقرب وقت.</p>
-<div class="cform-row">
-<label class="cform-field"><span data-ar="الاسم" data-en="Name">الاسم</span><input name="name" type="text" autocomplete="name" maxlength="80" required/></label>
-<label class="cform-field"><span data-ar="بريدك الإلكتروني" data-en="Your email">بريدك الإلكتروني</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="120" required/></label>
-</div>
-<label class="cform-field"><span data-ar="رسالتك" data-en="Your message">رسالتك</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
-<input class="cform-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
-<div class="cform-foot"><button class="btn btn-primary cform-send" type="submit" data-ar="إرسال الرسالة" data-en="Send message">إرسال الرسالة</button><span class="cform-count" aria-hidden="true"></span><p class="cform-status" id="cformStatus" role="status" aria-live="polite"></p></div>
-<small class="cform-note" data-ar="تُرسل الرسالة عبر خدمة FormSubmit إلى بريدي فقط، ولا تُنشر في أي مكان." data-en="Your message is sent through the FormSubmit service to my inbox only, and is not published anywhere.">تُرسل الرسالة عبر خدمة FormSubmit إلى بريدي فقط، ولا تُنشر في أي مكان.</small>
-</form>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap">© <span id="year"></span> Bilal Ayman Hijazi · <span data-ar="جميع الحقوق محفوظة لبلال أيمن حجازي." data-en="All rights reserved to Bilal Ayman Hijazi.">جميع الحقوق محفوظة لبلال أيمن حجازي.</span> <a class="live-badge" href="https://github.com/bilal-a-hijazi/bilal-portfolio/commits/main" hidden rel="noopener noreferrer" target="_blank"><span class="live-badge-dot"></span><span class="live-badge-text"></span></a><button type="button" class="install-btn" id="installBtn" hidden data-ar="تثبيت الموقع كتطبيق" data-en="Install as app">تثبيت الموقع كتطبيق</button></div></footer>
+<footer class="footer"><div class="wrap">© <span id="year"></span> Bilal Ayman Hijazi · <span data-ar="جميع الحقوق محفوظة لبلال أيمن حجازي." data-en="All rights reserved to Bilal Ayman Hijazi.">جميع الحقوق محفوظة لبلال أيمن حجازي.</span> <span class="visit-count" id="visitCount" hidden><span data-ar="عدد الزوار:" data-en="Visitors:">عدد الزوار:</span> <b id="visitNum">0</b></span><a class="live-badge" href="https://github.com/bilal-a-hijazi/bilal-portfolio/commits/main" hidden rel="noopener noreferrer" target="_blank"><span class="live-badge-dot"></span><span class="live-badge-text"></span></a><button type="button" class="install-btn" id="installBtn" hidden data-ar="تثبيت الموقع كتطبيق" data-en="Install as app">تثبيت الموقع كتطبيق</button></div></footer>
 <button aria-label="العودة للأعلى" class="top-btn" id="topBtn" type="button"><svg aria-hidden="true" class="ico"><use href="#i-up"/></svg></button>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
 <div aria-labelledby="quickCardTitle" aria-modal="true" class="quick-card-backdrop" id="quickCard" role="dialog"><article class="quick-card"><button aria-label="Close" class="quick-card-close" id="quickCardClose" type="button"><svg aria-hidden="true" class="ico"><use href="#i-x"/></svg></button><div class="eyebrow" data-ar="بطاقة تعريف مختصرة" data-en="QUICK PROFILE">بطاقة تعريف مختصرة</div><h3 data-ar="بلال أيمن حجازي" data-en="Bilal Ayman Hijazi" id="quickCardTitle">بلال أيمن حجازي</h3><p class="qc-role" data-ar="مهتم بهندسة البرمجيات والتقنية والذكاء الاصطناعي" data-en="Aspiring Software Engineering student interested in technology and AI">مهتم بهندسة البرمجيات والتقنية والذكاء الاصطناعي</p><p data-ar="خريج الثانوية العامة – الفرع العلمي (2024)، بمعدل 85.1% ودرجة 93/100 في تكنولوجيا المعلومات. لديه تدريب لمدة 40 ساعة في تصميم المواقع، وتجربة في إنشاء محتوى مرئي بالذكاء الاصطناعي عبر مشروع مملكة الحكايات، إلى جانب مبادرة تطوعية لدعم التواصل الدراسي لنحو 40 طالبًا. يتطلع إلى دراسة هندسة البرمجيات وتطوير حلول تعليمية رقمية تخدم الطلاب في غزة." data-en="A 2024 scientific-stream high school graduate with an 85.1% average and 93/100 in Information Technology. Completed 40 hours of website design training, created an AI-assisted visual storytelling project, Kingdom of Stories, and volunteered to support classroom communication for around 40 students. Aspires to study Software Engineering and contribute to digital learning solutions for students in Gaza.">خريج الثانوية العامة – الفرع العلمي (2024)، بمعدل 85.1% ودرجة 93/100 في تكنولوجيا المعلومات. لديه تدريب لمدة 40 ساعة في تصميم المواقع، وتجربة في إنشاء محتوى مرئي بالذكاء الاصطناعي عبر مشروع مملكة الحكايات، إلى جانب مبادرة تطوعية لدعم التواصل الدراسي لنحو 40 طالبًا. يتطلع إلى دراسة هندسة البرمجيات وتطوير حلول تعليمية رقمية تخدم الطلاب في غزة.</p><div class="quick-card-grid"><div class="quick-card-fact"><small data-ar="التعليم" data-en="Education">التعليم</small><strong data-ar="الثانوية العامة · 2024" data-en="High School · 2024">الثانوية العامة · 2024</strong></div><div class="quick-card-fact"><small data-ar="المعدل" data-en="Average">المعدل</small><strong>85.1%</strong></div><div class="quick-card-fact"><small data-ar="التخصص المستهدف" data-en="Target major">التخصص المستهدف</small><strong data-ar="هندسة البرمجيات" data-en="Software Engineering">هندسة البرمجيات</strong></div><div class="quick-card-fact"><small data-ar="اللغات" data-en="Languages">اللغات</small><strong data-ar="العربية · الإنجليزية الأساسية" data-en="Arabic · Basic English">العربية · الإنجليزية الأساسية</strong></div></div><div class="quick-card-actions"><a class="btn btn-primary" data-ar="عرض السيرة الذاتية" data-en="View full CV" href="#cv" id="quickCardCv">عرض السيرة الذاتية</a><button class="btn btn-ghost" data-ar="إغلاق" data-en="Close" id="quickCardDone" type="button">إغلاق</button></div></article></div>
@@ -356,6 +344,6 @@
 <script src="assets/js/main.js?v=20261221b"></script>
 <script src="assets/js/fx.js?v=20261217" defer></script>
 <script src="assets/js/wow.js?v=20261221b" defer></script>
-<script src="assets/js/extras.js?v=20261222c" defer></script>
+<script src="assets/js/extras.js?v=20261222d" defer></script>
 <script src="assets/js/assistant.js?v=20261222b"></script>
 </body></html>
