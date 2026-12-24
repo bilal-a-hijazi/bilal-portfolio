@@ -93,3 +93,11 @@
 
 #bilal-ai-save{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid rgba(155,125,245,.35);background:transparent;color:var(--text,#f8f5ff);border-radius:9px;cursor:pointer}
 #bilal-ai-save:hover{background:rgba(139,92,246,.12)}#bilal-ai-save .ico{width:15px;height:15px}
+
+.bilal-ai-rate{display:inline-flex;gap:4px;margin-inline-start:auto}
+.bilal-ai-rbtn{border:1px solid var(--line,rgba(226,214,255,.2));background:var(--bg-soft,rgba(255,255,255,.035));border-radius:8px;padding:3px 7px;font-size:13px;line-height:1;cursor:pointer;transition:transform .15s,background .2s,opacity .2s}
+.bilal-ai-rbtn:hover:not(:disabled){transform:translateY(-1px);background:rgba(139,92,246,.16)}
+.bilal-ai-rbtn:disabled{opacity:.4;cursor:default}.bilal-ai-rbtn.on{opacity:1;background:rgba(139,92,246,.28);border-color:rgba(139,92,246,.6)}
+.bilal-ai-msg-header{flex-wrap:wrap;row-gap:6px}
+.bilal-ai-msg-header>*{white-space:nowrap}
+.bilal-ai-rate{margin-inline-start:0}

@@ -160,6 +160,25 @@
   }catch(_){showToast(tr('تعذر النسخ. حاول مجدداً.','Copy failed. Please try again.'))}
  });
  const TR_LANGS=[['English','الإنجليزية','English'],['Turkish','التركية','Türkçe'],['Arabic','العربية','العربية']];
+ const FB_URL='https://bilal-feedback.bilalhijaze2.workers.dev/rate';
+ function attachRate(el,question,answer){
+  const header=el.querySelector('.bilal-ai-msg-header');if(!header)return;
+  header.querySelectorAll('.bilal-ai-rate').forEach(x=>x.remove());
+  const wrap=document.createElement('span');wrap.className='bilal-ai-rate';wrap.setAttribute('role','group');
+  wrap.setAttribute('aria-label',tr('تقييم الإجابة','Rate this answer'));
+  const mk=(v,emoji,ar,en)=>{
+   const b=document.createElement('button');b.type='button';b.className='bilal-ai-rbtn';b.dataset.v=v;b.textContent=emoji;
+   b.title=tr(ar,en);b.setAttribute('aria-label',tr(ar,en));return b};
+  const up=mk('up','👍','إجابة مفيدة','Helpful answer'),down=mk('down','👎','إجابة غير مفيدة','Not helpful');
+  wrap.append(up,down);
+  wrap.addEventListener('click',e=>{
+   const b=e.target.closest('.bilal-ai-rbtn');if(!b||wrap.dataset.done)return;
+   wrap.dataset.done='1';b.classList.add('on');wrap.querySelectorAll('.bilal-ai-rbtn').forEach(x=>{x.disabled=true});
+   showToast(tr('شكراً لتقييمك!','Thanks for your feedback!'));
+   try{fetch(FB_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({rating:b.dataset.v,q:question.slice(0,200),a:answer.slice(0,240),lang:isAr()?'ar':'en'}),keepalive:true}).catch(()=>{})}catch(_){}
+  });
+  header.insertBefore(wrap,header.lastElementChild);
+ }
  function attachTranslate(el){
   messages.querySelectorAll('.bilal-ai-trans').forEach(x=>x.remove());
   const header=el.querySelector('.bilal-ai-msg-header');if(!header)return;
@@ -376,6 +395,7 @@
    if(!answer)throw new Error(tr('لم تصل إجابة واضحة. حاول مرة أخرى.','No clear answer was returned. Please try again.'));
    setMessageText(waiting,answer,needsBilal,true);
    attachTranslate(waiting);
+   if(!/ترجم إجابتك الأخيرة|Translate your last answer/.test(question))attachRate(waiting,question,answer);
    history.push({role:'assistant',content:answer});sugCtx=question+' '+answer;SUG_POOL.forEach((q,i)=>{if(q[0]===question||q[1]===question)sugUsed.add(i)});
    writeQuota(typeof data.remaining==='number'?Math.max(0,Math.min(QUOTA_MAX,data.remaining)):Math.max(0,readQuota()-1));
    if(history.length>MAX_HISTORY_MESSAGES)history=history.slice(-MAX_HISTORY_MESSAGES);
