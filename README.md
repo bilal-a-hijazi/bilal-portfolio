@@ -19,9 +19,9 @@
 
 ## عن المشروع · About
 
-موقع تعريفي أعرض فيه تعليمي ومشاريعي ومهاراتي وشهاداتي وسيرتي الذاتية بالعربية والإنجليزية. أنا خريج الثانوية العامة (الفرع العلمي، 2024) وأطمح إلى دراسة هندسة البرمجيات. بنيت الموقع بمساعدة أدوات الذكاء الاصطناعي، وهو مشروع تعلّم قيد التطوير وليس منتجاً احترافياً مكتملاً.
+موقع تعريفي أعرض فيه تعليمي ومشاريعي ومهاراتي وشهاداتي وسيرتي الذاتية بالعربية والإنجليزية. أنا حاصل على الثانوية العامة (الفرع العلمي، دفعة 2024) وأطمح إلى دراسة هندسة البرمجيات. بنيت الموقع بمساعدة أدوات الذكاء الاصطناعي، وهو مشروع تعلّم قيد التطوير وليس منتجاً احترافياً مكتملاً.
 
-A personal website presenting my education, projects, skills, certificates and CV in Arabic and English. I am a 2024 scientific-stream high school graduate who aims to study Software Engineering. I built it with the help of AI tools. It is a learning project in development, not a finished professional product.
+A personal website presenting my education, projects, skills, certificates and CV in Arabic and English. I completed the scientific stream of the Tawjihi (Class of 2024) and aims to study Software Engineering. I built it with the help of AI tools. It is a learning project in development, not a finished professional product.
 
 | | |
 |---|---|
