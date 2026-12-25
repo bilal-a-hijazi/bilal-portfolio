@@ -193,3 +193,39 @@
   addEventListener('load',()=>setTimeout(()=>{try{window.BilalAssistant&&window.BilalAssistant.open()}catch(_){}},400));
  }
 })();
+
+/* Hero portrait: pointer tilt + glare, and rotating tagline chip */
+(function(){
+  try{
+    var art=document.querySelector('.hero-art'),fr=document.querySelector('.portrait-frame'),chip=document.querySelector('.hero .floating-chip');
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!art||!fr||reduce)return;
+    var g=document.createElement('span');g.className='glare';g.setAttribute('aria-hidden','true');fr.appendChild(g);
+    var raf=0;
+    function move(e){
+      if(raf)return;
+      raf=requestAnimationFrame(function(){
+        raf=0;var r=fr.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));
+        fr.style.setProperty('--ry',((x-.5)*12).toFixed(2)+'deg');
+        fr.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');
+        fr.style.setProperty('--gx',(x*100)+'%');fr.style.setProperty('--gy',(y*100)+'%');
+        fr.classList.add('tilting');
+      });
+    }
+    function reset(){fr.style.setProperty('--rx','0deg');fr.style.setProperty('--ry','0deg');fr.classList.remove('tilting')}
+    art.addEventListener('pointermove',move);art.addEventListener('pointerleave',reset);art.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')reset()});
+    if(chip){
+      var L={ar:['ذكاء اصطناعي ✦ برمجيات ✦ أفكار','غزة، فلسطين ✦ طالب طموح','أطمح لهندسة البرمجيات ✦ أتعلّم كل يوم'],
+             en:['AI ✦ SOFTWARE ✦ IDEAS','GAZA, PALESTINE ✦ ASPIRING STUDENT','AIMING FOR SOFTWARE ENGINEERING ✦ LEARNING DAILY']};
+      var i=0;
+      setInterval(function(){
+        if(document.hidden)return;
+        var l=document.documentElement.lang==='en'?'en':'ar';
+        i=(i+1)%L[l].length;chip.classList.add('swap');
+        setTimeout(function(){chip.textContent=L[l][i];chip.classList.remove('swap')},260);
+      },4200);
+    }
+  }catch(e){}
+})();

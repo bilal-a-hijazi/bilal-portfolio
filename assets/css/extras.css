@@ -117,3 +117,20 @@ html[lang="en"] .cert-link:after{content:"Enlarge"}
 .hero-art:after{width:min(500px,100%)}
 .hero .floating-chip{top:34px}
 .hero .portrait-tag{inset-inline-start:max(0px,2%);max-width:calc(100% - 8px)}
+
+/* Hero portrait motion: entrance, shine sweep, pointer tilt with glare */
+.portrait-frame{overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-3deg);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.portrait-frame:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-1deg) translateY(-4px)}
+.portrait-frame .glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.34),transparent 45%);mix-blend-mode:soft-light}
+.portrait-frame.tilting .glare{opacity:1}
+.portrait-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);animation:pf-shine 1.4s ease 1.6s 1 both}
+@keyframes pf-shine{to{transform:translateX(130%)}}
+@keyframes pf-in{from{opacity:0;transform:perspective(900px) rotateY(-18deg) rotate(-9deg) scale(.92)}to{opacity:1}}
+@keyframes pf-pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.hero-art .portrait-frame{animation:pf-in .9s cubic-bezier(.2,.8,.2,1) .15s both}
+.hero .portrait-tag{animation:pf-pop .6s ease .95s both}
+.hero .floating-chip{animation:pf-pop .6s ease 1.15s backwards,chip-float 5s ease-in-out 1.8s infinite}
+.hero .floating-chip.swap{opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
+.hero-art .ring{animation:ring-in 1.2s ease .3s both,ring-drift 26s linear 1.5s infinite}
+@keyframes ring-in{from{opacity:0;transform:scale(.8)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-art .portrait-frame,.hero .portrait-tag,.hero .floating-chip,.hero-art .ring,.portrait-frame:after{animation:none}.portrait-frame{transition:none}}
