@@ -16,10 +16,10 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.25;margin:14px 0 10px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:14px;background:linear-gradient(135deg,#f9d98f,#f5c66d);color:#1b1330;font-size:15px}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.gal{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:34px 0}
-.gal figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal{columns:3 240px;column-gap:16px;margin:34px 0}
+.gal figure{break-inside:avoid;margin:0 0 16px !important;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.gal img{display:block;width:100%;height:auto}.gal figure:has(img[src*=mobile]){max-width:340px;justify-self:center}
+.gal img{display:block;width:100%;height:auto}
 figcaption{padding:10px 14px;font-size:13.5px;color:var(--muted)}
 .blk{margin:30px 0;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
 .blk h2{margin:0 0 8px;font-size:22px;color:var(--gold)}.blk p{margin:0}.blk ul{margin:0;padding-inline-start:22px}.blk li{margin:4px 0}
