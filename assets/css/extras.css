@@ -94,3 +94,5 @@ html[lang="en"] .cert-link:after{content:"Enlarge"}
 /* Contact links: keep emails/URLs on one line */
 .contact-link b[dir="ltr"]{white-space:nowrap;font-size:13px;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
 .contact-link>div{min-width:0}
+
+.hero-goal{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 12px;font-weight:700;font-size:15px;color:var(--gold)}
