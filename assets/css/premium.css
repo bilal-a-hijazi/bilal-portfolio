@@ -231,6 +231,8 @@ html[dir="ltr"] .hero h1>span:first-child{letter-spacing:-.01em}
 #skillsGrid .skill[data-category="creative"]{--sk:#f5c66d}
 #skillsGrid .skill[data-category="professional"]{--sk:#58dfd0}
 #skillsGrid .skill[data-category="personal"]{--sk:#f49bb8}
+#skillsGrid .skill[data-category="web"]{--sk:#7cc4ff}
+html[data-theme="light"] #skillsGrid .skill[data-category="web"]{--sk:#1f6fb8}
 #skillsGrid .skill::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--sk),transparent);opacity:.55;transition:opacity .3s}
 #skillsGrid .skill:hover::before{opacity:1}
 #skillsGrid .skill:hover{border-color:color-mix(in srgb,var(--sk) 55%,var(--line))}

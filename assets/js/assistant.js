@@ -145,8 +145,8 @@
   showToast(tr('تم حفظ المحادثة.','Chat saved.'));
  });
  const BIO={
-  ar:'بلال أيمن حجازي، خريج الثانوية العامة (الفرع العلمي، 2024) من قطاع غزة، بمعدل 85.1% ودرجة 93/100 في تكنولوجيا المعلومات. طوّر بمساعدة أدوات الذكاء الاصطناعي منصة «منحتي AI» وموقعه الشخصي ثنائي اللغة، وأنتج فيديو «مملكة الحكايات». يتقدم لمنح دراسية لدراسة بكالوريوس هندسة البرمجيات.\nللتواصل: bilal.ayman.hijazi@gmail.com\nhttps://www.linkedin.com/in/bilal-a-hijazi',
-  en:'Bilal Ayman Hijazi is a 2024 high school graduate (Scientific Stream) from the Gaza Strip, with an overall average of 85.1% and 93/100 in Information Technology. With the help of AI tools he built the Minhati AI scholarship platform and his bilingual personal website, and produced the short video “Kingdom of Stories”. He is applying for scholarships to study a Bachelor’s in Software Engineering.\nContact: bilal.ayman.hijazi@gmail.com\nhttps://www.linkedin.com/in/bilal-a-hijazi'
+  ar:'بلال أيمن حجازي، حاصل على الثانوية العامة (الفرع العلمي، دفعة 2024) من قطاع غزة، بمعدل 85.1% ودرجة 93/100 في تكنولوجيا المعلومات. طوّر بمساعدة أدوات الذكاء الاصطناعي منصة «منحتي AI» وموقعه الشخصي ثنائي اللغة، وأنتج فيديو «مملكة الحكايات». يتقدم لمنح دراسية لدراسة بكالوريوس هندسة البرمجيات.\nللتواصل: bilal.ayman.hijazi@gmail.com\nhttps://www.linkedin.com/in/bilal-a-hijazi',
+  en:'Bilal Ayman Hijazi completed the Tawjihi (Scientific Stream, Class of 2024) from the Gaza Strip, with an overall average of 85.1% and 93/100 in Information Technology. With the help of AI tools he built the Minhati AI scholarship platform and his bilingual personal website, and produced the short video “Kingdom of Stories”. He is applying for scholarships to study a Bachelor’s in Software Engineering.\nContact: bilal.ayman.hijazi@gmail.com\nhttps://www.linkedin.com/in/bilal-a-hijazi'
  };
  const bioBtn=document.createElement('button');bioBtn.type='button';bioBtn.id='bilal-ai-bio';
  const renderBio=()=>{bioBtn.textContent=tr('📋 انسخ نبذة جاهزة عن بلال','📋 Copy a ready-made bio')};
