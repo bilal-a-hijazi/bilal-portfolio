@@ -161,3 +161,8 @@ html[lang="en"] .cert-link:after{content:"Enlarge"}
 @keyframes ring-in{from{opacity:0}to{opacity:1}}
 .hero-art .ring{animation:ring-in 1.2s ease .3s backwards,ring-drift 26s linear infinite}
 @media(prefers-reduced-motion:reduce){.hero-art .ring,.hero-art:after{animation:none}}
+/* Hero art: nothing clipped (head, rings, chip) and rings centred on the portrait stage */
+.hero-art{overflow:visible;min-height:560px;padding-top:60px;padding-bottom:20px}
+.hero-art .ring{width:min(470px,94vw)}
+.hero-art:after{width:min(530px,98vw)}
+@media(max-width:700px){.hero-art{min-height:470px;padding-top:50px}.hero-art .ring{width:min(400px,94vw)}}
