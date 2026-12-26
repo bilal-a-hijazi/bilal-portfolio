@@ -159,6 +159,35 @@
    showToast(tr('تم نسخ النبذة','Bio copied'));
   }catch(_){showToast(tr('تعذر النسخ. حاول مجدداً.','Copy failed. Please try again.'))}
  });
+
+ /* "See the evidence": links under an answer to the part of the site that backs it up */
+ const EVID=[
+  [/PSD|Paper Airplanes|المهارات المهنية|برنامج تطوير/i,'برنامج PSD','PSD program','#education'],
+  [/LinkedIn|لينكد|العلامة الشخصية|أثر/i,'شهادة LinkedIn','LinkedIn certificate','#certificates'],
+  [/IEEE|الحاسوب إلى عقلية|عقلية المهندس/i,'شهادة IEEE','IEEE certificate','#certificates'],
+  [/منحتي|Minhati/i,'صفحة منحتي AI','Minhati AI page','projects/minhati-ai.html'],
+  [/مملكة الحكايات|Kingdom of Stories|الفيديو القصصي/i,'صفحة مملكة الحكايات','Kingdom of Stories page','projects/kingdom-of-stories.html'],
+  [/الموقع الشخصي|personal website|Cloudflare|هذا الموقع/i,'صفحة الموقع الشخصي','Personal website page','projects/personal-website.html'],
+  [/الثانوية|التوجيهي|المعدل|85\.1|Tawjihi|high school|مدارس غزة|Gaza Schools/i,'قسم التعليم','Education section','#education'],
+  [/مهارة|مهارات|skills|HTML|ChatGPT|Gemini/i,'قسم المهارات','Skills section','#skills'],
+  [/مبادرة|الزملاء|40 طالب|initiative|classmates/i,'المبادرة الطلابية','Student initiative','#leadership'],
+  [/السيرة الذاتية|\bCV\b|resume/i,'السيرة الذاتية','CV','#cv'],
+  [/تواصل|البريد|contact|email|LinkedIn\.com/i,'التواصل','Contact','#contact']
+ ];
+ function attachEvidence(el,question,answer){
+  el.querySelectorAll('.bilal-ai-evidence').forEach(x=>x.remove());
+  const hay=question+' '+answer,seen=new Set(),hits=[];
+  for(const [re,ar,en,href] of EVID){if(hits.length>=3)break;if(re.test(hay)&&!seen.has(href)){seen.add(href);hits.push([ar,en,href])}}
+  if(!hits.length)return;
+  const box=document.createElement('div');box.className='bilal-ai-evidence';
+  const lab=document.createElement('span');lab.className='bilal-ai-evlabel';lab.textContent=tr('شوف الدليل:','See the evidence:');box.append(lab);
+  hits.forEach(([ar,en,href])=>{
+   const a=document.createElement('a');a.href=href;a.className='bilal-ai-evchip';a.textContent=tr(ar,en)+' ↗';
+   a.addEventListener('click',()=>{setTimeout(()=>{if(launcher.getAttribute('aria-expanded')==='true'&&href.charAt(0)==='#')launcher.click()},0)});
+   box.append(a)});
+  const body=el.querySelector('.bilal-ai-msg-text');(body||el).after(box);
+  messages.scrollTop=messages.scrollHeight;
+ }
  const TR_LANGS=[['English','الإنجليزية','English'],['Turkish','التركية','Türkçe'],['Arabic','العربية','العربية']];
  const FB_URL='https://bilal-feedback.bilalhijaze2.workers.dev/rate';
  function attachRate(el,question,answer){
@@ -395,7 +424,7 @@
    if(!answer)throw new Error(tr('لم تصل إجابة واضحة. حاول مرة أخرى.','No clear answer was returned. Please try again.'));
    setMessageText(waiting,answer,needsBilal,true);
    attachTranslate(waiting);
-   if(!/ترجم إجابتك الأخيرة|Translate your last answer/.test(question))attachRate(waiting,question,answer);
+   if(!/ترجم إجابتك الأخيرة|Translate your last answer/.test(question)){attachRate(waiting,question,answer);if(!needsBilal)attachEvidence(waiting,question,answer)}
    history.push({role:'assistant',content:answer});sugCtx=question+' '+answer;SUG_POOL.forEach((q,i)=>{if(q[0]===question||q[1]===question)sugUsed.add(i)});
    writeQuota(typeof data.remaining==='number'?Math.max(0,Math.min(QUOTA_MAX,data.remaining)):Math.max(0,readQuota()-1));
    if(history.length>MAX_HISTORY_MESSAGES)history=history.slice(-MAX_HISTORY_MESSAGES);
