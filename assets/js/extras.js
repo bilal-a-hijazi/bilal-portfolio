@@ -229,3 +229,57 @@
     }
   }catch(e){}
 })();
+
+/* Shareable profile card: draws a PNG (with QR) in the browser; saves it or shares it */
+(function(){
+  var btn=document.getElementById('quickCardImg');if(!btn)return;
+  var URL_='bilal-a-hijazi.github.io/bilal-portfolio';
+  function load(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  function wrap(c,t,x,y,mw,lh){var w=t.split(' '),l='',yy=y;for(var i=0;i<w.length;i++){var tt=l?l+' '+w[i]:w[i];if(c.measureText(tt).width>mw&&l){c.fillText(l,x,yy);l=w[i];yy+=lh}else l=tt}c.fillText(l,x,yy);return yy}
+  async function draw(){
+    var en=document.documentElement.lang==='en',F=en?'Inter, "IBM Plex Sans Arabic", sans-serif':'"IBM Plex Sans Arabic", Inter, sans-serif';
+    try{await document.fonts.load('700 40px "IBM Plex Sans Arabic"');await document.fonts.load('700 40px Inter')}catch(e){}
+    var imgs=await Promise.all([load('assets/images/portrait-cut-800.webp'),load('assets/images/qr-site.png')]);
+    var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+    c.direction=en?'ltr':'rtl';c.textAlign='center';
+    var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#241a55');g.addColorStop(.55,'#120d2b');g.addColorStop(1,'#0b0915');c.fillStyle=g;c.fillRect(0,0,W,H);
+    var r1=c.createRadialGradient(900,120,0,900,120,520);r1.addColorStop(0,'rgba(124,92,255,.45)');r1.addColorStop(1,'transparent');c.fillStyle=r1;c.fillRect(0,0,W,H);
+    var r2=c.createRadialGradient(140,1000,0,140,1000,520);r2.addColorStop(0,'rgba(45,212,191,.28)');r2.addColorStop(1,'transparent');c.fillStyle=r2;c.fillRect(0,0,W,H);
+    c.fillStyle='#f5c66d';c.font='700 30px '+F;c.fillText(en?'PERSONAL PORTFOLIO · 2026':'ملف أعمال شخصي · 2026',W/2,80);
+    // stage
+    var sx=250,sy=190,sw=580,sh=520;
+    c.save();rr(c,sx,sy,sw,sh,44);var sg=c.createLinearGradient(sx,sy,sx+sw,sy+sh);sg.addColorStop(0,'#5b3fd1');sg.addColorStop(1,'#14786f');c.fillStyle=sg;c.fill();c.restore();
+    var gl=c.createRadialGradient(W/2,sy+200,0,W/2,sy+200,300);gl.addColorStop(0,'rgba(255,214,140,.5)');gl.addColorStop(1,'transparent');c.save();rr(c,sx,sy,sw,sh,44);c.clip();c.fillStyle=gl;c.fillRect(sx,sy,sw,sh);c.restore();
+    c.save();c.beginPath();c.moveTo(sx,sy-140);c.lineTo(sx+sw,sy-140);c.lineTo(sx+sw,sy+sh-44);c.arcTo(sx+sw,sy+sh,sx+sw-44,sy+sh,44);c.lineTo(sx+44,sy+sh);c.arcTo(sx,sy+sh,sx,sy+sh-44,44);c.closePath();c.clip();
+    var ph=sh*1.2,pw=ph;c.drawImage(imgs[0],W/2-pw/2,sy+sh-ph+4,pw,ph);c.restore();
+    // name
+    var ng=c.createLinearGradient(240,0,840,0);ng.addColorStop(0,'#f9d98f');ng.addColorStop(1,'#d9a24a');c.fillStyle=ng;c.font='800 74px '+F;c.fillText(en?'Bilal Ayman Hijazi':'بلال أيمن حجازي',W/2,812);
+    c.fillStyle='#ffffff';c.font='700 34px '+F;c.fillText(en?'Gaza, Palestine':'غزة، فلسطين',W/2,866);
+    c.fillStyle='#cfc6ea';c.font='600 33px '+F;wrap(c,en?'Aspiring to study a Bachelor\u2019s in Software Engineering':'أطمح لدراسة بكالوريوس هندسة البرمجيات',W/2,916,880,44);
+    // facts
+    var facts=en?['Tawjihi · Scientific stream · Class of 2024','Built Minhati AI (prototype) and Kingdom of Stories','PSD program completed · Dec 2026']:['الثانوية العامة · الفرع العلمي · دفعة 2024','بنيتُ منحتي AI (نموذج أولي) ومملكة الحكايات','برنامج PSD مكتمل · ديسمبر 2026'];
+    c.font='600 30px '+F;
+    for(var i=0;i<3;i++){var y=990+i*72;rr(c,130,y-42,820,58,29);c.fillStyle='rgba(255,255,255,.08)';c.fill();c.fillStyle='#ffffff';c.fillText(facts[i],W/2,y);}
+    // footer with QR
+    rr(c,130,1185,820,150,30);c.fillStyle='#ffffff';c.fill();
+    c.drawImage(imgs[1],150,1195,130,130);
+    c.fillStyle='#120d2b';c.direction='ltr';c.textAlign='center';c.font='700 30px Inter, sans-serif';c.fillText(URL_,615,1268);c.fillStyle='#5b5170';c.font='600 24px '+F;c.direction=en?'ltr':'rtl';c.fillText(en?'Scan to visit the website':'امسح الرمز لزيارة الموقع',615,1310);
+    return cv;
+  }
+  var busy=false;
+  btn.addEventListener('click',async function(){
+    if(busy)return;busy=true;var old=btn.textContent;
+    try{
+      var cv=await draw();
+      var blob=await new Promise(function(r){cv.toBlob(r,'image/png')});
+      var file=new File([blob],'Bilal-Hijazi-profile-card.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
+        try{await navigator.share({files:[file],title:'Bilal Hijazi',text:'https://'+URL_+'/'});busy=false;return}catch(e){if(e&&e.name==='AbortError'){busy=false;return}}
+      }
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Bilal-Hijazi-profile-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      btn.textContent=document.documentElement.lang==='en'?'Saved ✓':'تم الحفظ ✓';setTimeout(function(){btn.textContent=btn.getAttribute('data-'+(document.documentElement.lang==='en'?'en':'ar'))||old},2200);
+    }catch(e){btn.textContent=document.documentElement.lang==='en'?'Could not create the image':'تعذّر إنشاء الصورة';setTimeout(function(){btn.textContent=btn.getAttribute('data-'+(document.documentElement.lang==='en'?'en':'ar'))||old},2500)}
+    busy=false;
+  });
+})();
