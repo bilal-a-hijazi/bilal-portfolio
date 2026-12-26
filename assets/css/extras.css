@@ -156,3 +156,4 @@ html[lang="en"] .cert-link:after{content:"Enlarge"}
 .portrait-frame img{height:128%}
 @media(max-width:700px){.portrait-frame{--st:min(320px,78vw)}}
 .journey{max-width:900px;margin-inline:auto}
+@media(min-width:1000px){#certificates .training-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
