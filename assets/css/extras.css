@@ -157,3 +157,7 @@ html[lang="en"] .cert-link:after{content:"Enlarge"}
 @media(max-width:700px){.portrait-frame{--st:min(320px,78vw)}}
 .journey{max-width:900px;margin-inline:auto}
 @media(min-width:1000px){#certificates .training-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Orbit rings: fade in (opacity only) so the rotation keyframes are never overridden */
+@keyframes ring-in{from{opacity:0}to{opacity:1}}
+.hero-art .ring{animation:ring-in 1.2s ease .3s backwards,ring-drift 26s linear infinite}
+@media(prefers-reduced-motion:reduce){.hero-art .ring,.hero-art:after{animation:none}}
