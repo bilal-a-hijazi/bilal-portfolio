@@ -29,3 +29,5 @@ figcaption{padding:10px 14px;font-size:13.5px;color:var(--muted)}
 .lb img{max-width:100%;max-height:92vh;border-radius:10px}.lb button{position:absolute;top:14px;inset-inline-end:18px;font-size:34px;background:none;border:0;color:#fff;cursor:pointer;line-height:1}
 @media(max-width:600px){.blk{padding:18px}.lead{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.demo{margin:0 0 22px;border-radius:16px;overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.14));background:#0b1020}.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1020}.demo figcaption{padding:10px 14px;font-size:.88rem;opacity:.85}
