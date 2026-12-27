@@ -4,15 +4,15 @@
  let lang='ar',toastTimer;
  const CV={ar:'assets/cv/Bilal-Hijazi-CV-ar.pdf',en:'assets/cv/Bilal-Hijazi-CV-en.pdf'};
  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
- const savedTheme=(()=>{try{return localStorage.getItem('bilal-portfolio-theme')}catch(e){return null}})();
- function setTheme(theme){
+ const savedTheme=(()=>{try{return localStorage.getItem('bilal-portfolio-theme-v2')}catch(e){return null}})();
+ function setTheme(theme,persist){
   root.dataset.theme=theme;themeBtn.querySelector('use').setAttribute('href',theme==='dark'?'#i-sun':'#i-moon');
   themeBtn.title=theme==='dark'?'Switch to light mode':'Switch to dark mode';
   document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0b0915':'#f5f3fb';
-  try{localStorage.setItem('bilal-portfolio-theme',theme)}catch(e){}
+  if(persist){try{localStorage.setItem('bilal-portfolio-theme-v2',theme)}catch(e){}}
  }
- setTheme(savedTheme==='light'?'light':'dark');
- themeBtn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+ setTheme(savedTheme==='dark'?'dark':'light',false);
+ themeBtn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true));
  function setLanguage(next){
   lang=next;root.lang=next;root.dir=next==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[next]});
