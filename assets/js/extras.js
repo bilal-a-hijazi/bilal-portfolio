@@ -153,7 +153,7 @@
    ['#navLinks','aria-label','التنقل الرئيسي','Main navigation'],
    ['#themeBtn','aria-label','تغيير المظهر','Toggle theme'],
    ['#menuBtn','aria-label','فتح القائمة','Open menu'],
-   ['.portrait-frame img','alt','الصورة الشخصية لبلال أيمن حجازي','Portrait of Bilal Ayman Hijazi'],
+   ['.arch img','alt','الصورة الشخصية لبلال أيمن حجازي','Portrait of Bilal Ayman Hijazi'],
    ['#projectFilters','aria-label','تصفية المشاريع','Filter projects'],
    ['#skillFilters','aria-label','تصفية المهارات','Filter skills'],
    ['#topBtn','aria-label','العودة للأعلى','Back to top'],
