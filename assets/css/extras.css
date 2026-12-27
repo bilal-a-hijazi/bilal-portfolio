@@ -186,3 +186,38 @@ html[lang="ar"] .section-title{letter-spacing:0;line-height:1.3}
 .section-head:after{content:"";display:block;width:56px;height:2px;margin-top:18px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent)}
 html[lang="ar"] .section-head:after{background:linear-gradient(270deg,var(--gold),transparent)}
 .surface,.project,.skill,.training{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -26px rgba(0,0,0,.7)}
+
+/* ===== luxury pass: portrait + assistant ===== */
+:root{--gold-2:#d9a24a;--ink:#0e0a1f}
+/* portrait: royal ink stage, warm gold halo, gold bezel, rim light */
+.portrait-frame{
+  background:
+   radial-gradient(55% 42% at 50% 34%,rgba(255,206,122,.62),rgba(255,206,122,.12) 55%,transparent 75%),
+   radial-gradient(90% 60% at 10% 0%,rgba(112,84,230,.5),transparent 60%),
+   linear-gradient(170deg,#241a52 0%,#150f33 55%,#0b0818 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(245,198,109,.6),inset 0 0 0 5px rgba(14,10,31,.55),inset 0 0 0 6px rgba(245,198,109,.22),inset 0 -40px 60px -30px rgba(0,0,0,.55)}
+.portrait-frame img{filter:drop-shadow(0 0 1.2px rgba(255,214,140,.75)) drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+.hero-art .ring{border-color:rgba(245,198,109,.22)}
+.hero .portrait-tag{background:linear-gradient(135deg,rgba(28,20,60,.92),rgba(14,10,31,.92));border:1px solid rgba(245,198,109,.45);border-inline-start:3px solid var(--gold);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero .floating-chip{background:rgba(14,10,31,.82);border:1px solid rgba(245,198,109,.4);color:var(--gold);box-shadow:0 12px 30px -14px rgba(0,0,0,.7)}
+html[data-theme="light"] .portrait-frame{box-shadow:inset 0 0 0 1.5px rgba(184,126,30,.7),inset 0 0 0 5px rgba(14,10,31,.4),inset 0 0 0 6px rgba(245,198,109,.3)}
+
+/* assistant: ink glass panel, gold hairlines, gold send */
+#bilal-ai-launcher{border:1.5px solid rgba(245,198,109,.75);background:radial-gradient(circle at 32% 28%,#3a2c80 0%,#1b1342 55%,#0e0a1f 100%);color:var(--gold);box-shadow:0 14px 34px -8px rgba(0,0,0,.65),0 0 0 4px rgba(245,198,109,.08),inset 0 1px 0 rgba(255,255,255,.18)}
+#bilal-ai-launcher:hover{box-shadow:0 16px 40px -8px rgba(0,0,0,.7),0 0 0 6px rgba(245,198,109,.16),inset 0 1px 0 rgba(255,255,255,.25)}
+#bilal-ai-launcher:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#bilal-ai-panel{border:1px solid rgba(245,198,109,.32);border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.03)}
+html:not([data-theme="light"]) #bilal-ai-panel{background:linear-gradient(180deg,#171031 0%,#0f0a22 100%)}
+#bilal-ai-head{background:linear-gradient(135deg,rgba(124,92,255,.28),rgba(245,198,109,.07));border-bottom:1px solid rgba(245,198,109,.25)}
+#bilal-ai-avatar{background:radial-gradient(circle at 30% 25%,#3a2c80,#150f33);box-shadow:0 0 0 1.5px rgba(245,198,109,.7),0 6px 16px -4px rgba(0,0,0,.6);color:var(--gold)}
+.bilal-ai-msg.user{background:linear-gradient(135deg,#5b45d6,#3b2a96);border:1px solid rgba(245,198,109,.28);color:#fff;box-shadow:0 10px 22px -14px rgba(0,0,0,.8)}
+.bilal-ai-msg.bot{border:1px solid rgba(245,198,109,.14)}
+.bilal-ai-msg-label{color:var(--gold)}
+.bilal-ai-em{color:#ffe2a6}
+.bilal-ai-suggestion{border-color:rgba(245,198,109,.22);transition:border-color .2s,background .2s,color .2s}
+.bilal-ai-suggestion:hover,.bilal-ai-suggestion:focus-visible{border-color:var(--gold);background:rgba(245,198,109,.1);color:#fff}
+#bilal-ai-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,198,109,.18);outline:0}
+#bilal-ai-form button[type="submit"],#bilal-ai-send{background:linear-gradient(135deg,#f9d98f,#d9a24a);color:#1a1230;border:0;box-shadow:0 8px 20px -8px rgba(217,162,74,.8)}
+#bilal-ai-quota .q-dots i.on{background:var(--gold)}
+.bilal-ai-evchip{border-color:rgba(245,198,109,.35)}
+.bilal-ai-evchip:hover,.bilal-ai-evchip:focus-visible{border-color:var(--gold);background:rgba(245,198,109,.12)}
