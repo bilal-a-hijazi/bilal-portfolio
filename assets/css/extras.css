@@ -219,3 +219,11 @@ html[data-theme="dark"]{--stage-a:#2a1f63;--stage-b:#171038;--stage-c:#0b0818;--
 #bilal-ai-quota .q-dots i.on{background:var(--bezel)}
 .bilal-ai-evchip{border-color:color-mix(in srgb,var(--bezel) 45%,transparent)}
 .bilal-ai-evchip:hover,.bilal-ai-evchip:focus-visible{border-color:var(--bezel);background:color-mix(in srgb,var(--bezel) 14%,transparent)}
+
+/* rings: same two-ring look on every screen */
+.hero-art .ring{border-color:color-mix(in srgb,var(--bezel) 42%,transparent)}
+.hero-art:after{border-color:color-mix(in srgb,var(--bezel) 55%,transparent)}
+@media(max-width:700px){
+ .hero-art:after{display:block;width:min(400px,98vw)}
+ .hero-art .ring{width:min(350px,88vw)}
+}
