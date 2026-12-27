@@ -166,3 +166,7 @@ html[lang="en"] .cert-link:after{content:"Enlarge"}
 .hero-art .ring{width:min(470px,94vw)}
 .hero-art:after{width:min(530px,98vw)}
 @media(max-width:700px){.hero-art{min-height:470px;padding-top:50px}.hero-art .ring{width:min(400px,94vw)}}
+
+/* contact: show full email / links (wrap instead of "…") */
+.contact-link b[dir="ltr"]{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal;font-size:13px;line-height:1.35}
+.contact-link>div{min-width:0}
