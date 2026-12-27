@@ -170,3 +170,19 @@ html[lang="en"] .cert-link:after{content:"Enlarge"}
 /* contact: show full email / links (wrap instead of "…") */
 .contact-link b[dir="ltr"]{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal;font-size:13px;line-height:1.35}
 .contact-link>div{min-width:0}
+
+/* ===== refinement pass: legibility, rhythm, gold detail ===== */
+:root{--muted:#b9b0cc;--gold:#f5c66d}
+:root[data-theme="light"],[data-theme="light"]{--muted:#5a5069}
+section{padding-block:clamp(60px,6.5vw,96px)}
+::selection{background:rgba(245,198,109,.35);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.journey-list.js-story .journey-item{opacity:.62}
+.journey-list.js-story .journey-item.is-on{opacity:1}
+.metric span,.value-pill,.contact-link small{font-size:12px}
+.section-title{letter-spacing:-.01em;line-height:1.18}
+html[lang="ar"] .section-title{letter-spacing:0;line-height:1.3}
+.section-head{position:relative}
+.section-head:after{content:"";display:block;width:56px;height:2px;margin-top:18px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+html[lang="ar"] .section-head:after{background:linear-gradient(270deg,var(--gold),transparent)}
+.surface,.project,.skill,.training{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -26px rgba(0,0,0,.7)}
