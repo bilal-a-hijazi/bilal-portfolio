@@ -250,3 +250,18 @@ html[data-theme="dark"]{--arch-top:#33256f;--arch-mid:#1a1240;--arch-bot:#0d0920
 .arch-bg,.arch-line{animation:arch-fade .8s ease backwards}
 @media(prefers-reduced-motion:reduce){.arch-img,.arch-bg,.arch-line{animation:none}}
 @media(max-width:700px){.arch{--w:min(300px,74vw)}.hero .hero-art{padding:30px 0 56px}}
+
+/* ===== projects: actions first, details after ===== */
+#projects .project-content{display:flex;flex-direction:column}
+#projects .project-content>.project-actions{order:1;margin:6px 0 18px;padding-top:0}
+#projects .project-content>.tags,#projects .project-content>.production-steps,#projects .project-content>.case-study,#projects .project-content>.lesson{order:2}
+#projects .project:not(.featured-project) .project-actions{margin-top:6px}
+#projects .project-content>.project-actions .detail-link{background:linear-gradient(135deg,var(--gold),#ffe1a0);color:#1d1530;border-color:transparent;font-weight:800}
+@media(max-width:680px){
+ #projects .production-steps{gap:8px}
+ #projects .production-steps>*{padding:10px 12px}
+ #projects .project-content>.project-actions{flex-direction:column;align-items:stretch;gap:10px}
+ #projects .project-content>.project-actions .btn{justify-content:center;width:100%}
+}
+@media(max-width:680px){#projects .production-steps{width:100%}#projects .production-steps>*{margin-inline:0;max-width:none}}
+@media(max-width:680px){#projects .production-steps{display:grid;grid-template-columns:1fr}}
