@@ -2,14 +2,14 @@
 var d=document,h=d.documentElement;
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var vid=d.getElementById('demoVid');
+var vid=d.getElementById('demoVid')||d.getElementById('kclip'),dsrc=d.getElementById('demoSrc');
 function setLang(l){
  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
  d.querySelectorAll('[data-ar]').forEach(function(el){var v=el.getAttribute('data-'+l);if(v!=null&&!el.hasAttribute('data-ar-alt')&&el.tagName!=='IMG')el.textContent=v});
  d.querySelectorAll('img[data-ar-alt]').forEach(function(i){i.alt=i.getAttribute('data-'+l+'-alt')});
  d.querySelectorAll('img[data-ar-src]').forEach(function(i){i.src=i.getAttribute('data-'+l+'-src')});
- if(vid){
-  var src=d.getElementById('demoSrc'),n=src.getAttribute('data-'+l+'-src'),was=!vid.paused;
+ if(vid&&dsrc){
+  var src=dsrc,n=src.getAttribute('data-'+l+'-src'),was=!vid.paused;
   if(src.getAttribute('src')!==n){src.setAttribute('src',n);vid.setAttribute('poster',vid.getAttribute('data-'+l+'-poster'));vid.load();if(was&&!matchMedia('(prefers-reduced-motion:reduce)').matches)vid.play().catch(function(){})}
   vid.setAttribute('aria-label',l==='ar'?'فيديو منحتي AI بالعربية':'Minhati AI video in English');
  }
